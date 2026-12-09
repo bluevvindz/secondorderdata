@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Labor Market Monitor works · Second Order Data</title>
+<meta name="description" content="A self-updating site on who is hiring and who is cutting in the US, by industry, state and era. What it does, and how it keeps itself accurate.">
+<link rel="canonical" href="https://secondorderdata.com/work/jobs/">
+<meta property="og:title" content="How the Labor Market Monitor works">
+<meta property="og:description" content="Who is hiring and who is cutting, from federal data and job postings, updated and checked on its own.">
+<meta property="og:url" content="https://secondorderdata.com/work/jobs/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://secondorderdata.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/work/work.css">
+</head>
+<body class="jobs">
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="/" aria-label="Second Order Data home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.5" fill="currentColor"/><circle cx="13" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/></svg>
+      Second Order Data
+    </a>
+    <nav><a href="/work/gpu/">GPU site story →</a></nav>
+  </header>
+
+  <main>
+    <p class="kicker">Project story · Labor Market Monitor</p>
+    <h1>Who is hiring, who is cutting, and when did it turn?</h1>
+    <p class="lede">The monthly jobs report gives one national number, and the headlines argue about it. I wanted to see underneath it: which industries and states are hiring or cutting, how today compares with past downturns and booms, and which jobs AI touches most. The site pulls that together from federal data and job postings and keeps it current on its own.</p>
+    <a class="visit" href="https://jobs.secondorderdata.com/">Open jobs.secondorderdata.com →</a>
+
+    <h2>What's on it</h2>
+    <ul>
+      <li><strong>Industries.</strong> Pick an industry and see its jobs, openings, hiring and layoffs through each era, from the early-2000s recession to now.</li>
+      <li><strong>States.</strong> Unemployment state by state, month by month, so you can see where a slowdown starts and how far it spreads.</li>
+      <li><strong>Young workers.</strong> How people early in their careers are doing compared with everyone else.</li>
+      <li><strong>Data you can take.</strong> Every dataset behind the charts can be downloaded, with how current each source is.</li>
+    </ul>
+    <p class="muted">The site is still growing. New sources are being added, and each one has to pass the same checks before it shows up.</p>
+
+    <h2>How it stays accurate when nobody is watching</h2>
+    <ul>
+      <li><strong>It runs itself.</strong> It looks for new releases from the Bureau of Labor Statistics and Indeed's Hiring Lab at least once a day, and publishes them without anyone pressing a button.</li>
+      <li><strong>It checks its numbers against the official release.</strong> A set of figures copied by hand from the BLS release tables has to come out of the pipeline unchanged, allowing only for the normal revisions.</li>
+      <li><strong>It refuses bad data.</strong> Values must sit in plausible ranges, and a source that suddenly loads nothing or shrinks by more than a quarter stops the run. A value far outside its usual range stops the run until a person checks it, and anything held back is listed publicly.</li>
+      <li><strong>Sentences are tested too.</strong> Sentences with numbers in them are rewritten from the data on every run. Fixed sentences have a check, and if the data stops supporting one, nothing publishes. The site keeps its last good version and I get an alert.</li>
+    </ul>
+
+    <h2>Calls I made along the way</h2>
+    <ul>
+      <li><strong>Compare against a stated normal.</strong> Rates are measured against their 2017 to 2019 average, and the site says out loud that those were strong years, so "below normal" means below a good market.</li>
+      <li><strong>Eras, not one long average.</strong> A recession, a lockdown and a hiring boom work differently, so the site never blends them. The most recent era is named by its dates, not by a cause the data can't prove.</li>
+      <li><strong>Show gaps, don't fill them.</strong> When a federal release is late or missing, the site says so instead of smoothing over it.</li>
+      <li><strong>No forecasts.</strong> It shows what the data says so far, and leaves out what the data can't support.</li>
+    </ul>
+
+    <h2>Under the hood</h2>
+    <p class="tools">Python pulls the BLS and Indeed data. SQL models in dbt on DuckDB shape and test it. GitHub Actions runs it on a schedule, and the static site rebuilds on each run. The code is public on <a href="https://github.com/bluevvindz/labor-market-monitor">GitHub</a>.</p>
+  </main>
+
+  <footer>Built by Kevin. Questions or corrections: <a href="mailto:contact@secondorderdata.com">contact@secondorderdata.com</a>. <a href="/">More from Second Order Data</a>.</footer>
+</div>
+</body>
+</html>
