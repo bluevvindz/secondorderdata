@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Order Data</title>
+<meta name="description" content="Public data, pulled together and dug into. Self-updating sites on AI and GPUs, and on US hiring and layoffs.">
+<link rel="canonical" href="https://secondorderdata.com/">
+<meta property="og:title" content="Second Order Data">
+<meta property="og:description" content="Public data, pulled together and dug into. Each site updates itself.">
+<meta property="og:url" content="https://secondorderdata.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://secondorderdata.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f4f2ee; --panel: #ffffff; --ink: #151412; --ink-2: #57534d; --ink-3: #6f6a62;
+  --rule: #dcd7cf; --soft: #ebe7e0;
+  --gpu: #5b3fd9; --gpu-wash: #efebff;
+  --jobs: #c13b22; --jobs-wash: #fbe9e4;
+  --ok: #2f6b3a;
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --max: 1080px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #121110; --panel: #1b1a18; --ink: #efebe5; --ink-2: #b0a99f; --ink-3: #7f786f;
+    --rule: #33302b; --soft: #23211e;
+    --gpu: #9d87ff; --gpu-wash: #221c3d;
+    --jobs: #ff6f52; --jobs-wash: #3a1d16;
+    --ok: #84c890;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 var(--font); overflow-x: clip; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gpu); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+header.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.mark { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
+.mark svg { width: 26px; height: 26px; }
+nav.top a { color: var(--ink-2); text-decoration: none; margin-left: 20px; font-size: 15px; }
+nav.top a:hover { color: var(--ink); }
+
+.hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; padding: 56px 0 64px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 var(--ok); animation: pulse 2.4s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent); } 70% { box-shadow: 0 0 0 9px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+h1 { font-size: clamp(40px, 6.4vw, 72px); line-height: 1.02; letter-spacing: -0.035em; margin: 16px 0 20px; font-weight: 800; }
+h1 em { font-style: normal; color: var(--ink-3); }
+.lede { font-size: 19px; color: var(--ink-2); max-width: 36em; margin: 0; }
+
+/* the ripple: a first-order event and the effects one step out */
+
+.ripple { position: relative; aspect-ratio: 1; max-width: 400px; width: 100%; justify-self: end; }
+.ripple svg { width: 100%; height: 100%; overflow: visible; }
+.ripple .ring { fill: none; stroke: var(--rule); stroke-width: 1.2; }
+.ripple .ring.r2 { stroke-dasharray: 3 5; }
+.ripple .wave { fill: none; stroke: var(--gpu); stroke-width: 1.5; opacity: 0; transform-origin: 200px 200px; animation: wave 6s ease-out infinite; }
+.ripple .wave.w2 { animation-delay: 3s; stroke: var(--jobs); }
+@keyframes wave { 0% { transform: scale(0.15); opacity: 0.9; } 100% { transform: scale(1); opacity: 0; } }
+.ripple .core { fill: var(--ink); }
+.ripple .node { stroke: var(--panel); stroke-width: 3; }
+.ripple text { font: 600 12.5px var(--font); fill: var(--ink-2); }
+.ripple text.k { fill: var(--ink-3); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) { .ripple .wave, .pulse { animation: none; } }
+
+h2 { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 18px; }
+.sites { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 72px; }
+.site { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--rule); border-radius: 16px; padding: 28px 28px 24px; text-decoration: none; overflow: hidden; transition: transform .15s ease, border-color .15s ease; }
+.site::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--c); }
+.site:hover { transform: translateY(-2px); border-color: var(--c); }
+.site.gpu { --c: var(--gpu); --w: var(--gpu-wash); }
+.site.jobs { --c: var(--jobs); --w: var(--jobs-wash); }
+.site .sub { font-size: 13px; font-weight: 600; color: var(--c); letter-spacing: 0.02em; }
+.site h3 { font-size: 26px; letter-spacing: -0.02em; line-height: 1.15; margin: 6px 0 10px; }
+.site p.what { color: var(--ink-2); margin: 0 0 22px; }
+.stat { background: var(--w); border-radius: 12px; padding: 16px 18px; margin-top: auto; min-height: 92px; display: flex; gap: 16px; align-items: center; }
+.stat .v { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--c); font-variant-numeric: tabular-nums; }
+.stat .l { font-size: 15px; line-height: 1.4; color: var(--ink); }
+.stat.empty { display: none; }
+.meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 13.5px; color: var(--ink-3); }
+.meta .go { color: var(--c); font-weight: 600; }
+
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 44px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.how h3 { font-size: 17px; margin: 0 0 6px; letter-spacing: -0.01em; }
+.how p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+.how .n { font-size: 13px; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+.about { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; padding: 64px 0; }
+.about p { margin: 0 0 12px; color: var(--ink-2); }
+.about p strong { color: var(--ink); }
+.mail { display: inline-block; margin-top: 6px; font-weight: 700; font-size: 19px; text-decoration: none; border-bottom: 2px solid var(--gpu); }
+footer { padding: 24px 0 40px; font-size: 13.5px; color: var(--ink-3); }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; gap: 24px; padding: 28px 0 44px; }
+  .ripple { justify-self: center; max-width: 340px; }
+  .ripple text { font-size: 15px; }
+  .ripple text.k { font-size: 13px; }
+  .sites, .how, .about { grid-template-columns: 1fr; }
+  .about { gap: 8px; padding: 48px 0; }
+  .how { gap: 20px; }
+  nav.top a:not(:last-child) { display: none; }
+}
+@media (max-width: 420px) {
+  .wrap { padding: 0 18px; }
+  .site { padding: 24px 20px 20px; }
+  .stat .v { font-size: 36px; }
+  .lede { font-size: 17.5px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="/" aria-label="Second Order Data home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.5" fill="currentColor"/><circle cx="13" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/></svg>
+      Second Order Data
+    </a>
+    <nav class="top"><a href="#sites">Sites</a><a href="#how">How it runs</a><a href="#about">Contact</a></nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span class="pulse"></span>Updates itself from public data</div>
+      <h1>The headline is the first effect. <em>We go after the second.</em></h1>
+      <p class="lede">Second Order Data is where we chase questions with public numbers. We pull SEC filings, government statistics and survey data into one place, check them against the source, and dig into what happens one step out from the obvious story. AI needs chips: what does that do to gamers? Companies talk about AI constantly: is it changing who gets hired?</p>
+    </div>
+    <div class="ripple" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <circle class="ring" cx="200" cy="200" r="78"/>
+        <circle class="ring r2" cx="200" cy="200" r="160"/>
+        <circle class="wave" cx="200" cy="200" r="190"/>
+        <circle class="wave w2" cx="200" cy="200" r="190"/>
+        <circle class="core" cx="200" cy="200" r="13"/>
+        <text x="200" y="238" text-anchor="middle">AI boom</text>
+        <circle class="node" cx="255" cy="145" r="8" fill="var(--gpu)"/>
+        <text x="268" y="140">Big Tech capex</text>
+        <circle class="node" cx="139" cy="250" r="8" fill="var(--jobs)"/>
+        <text x="40" y="273">AI exposure</text>
+        <circle class="node" cx="323" cy="99" r="9" fill="var(--gpu)"/>
+        <text x="296" y="74">gamers</text>
+        <circle class="node" cx="352" cy="230" r="9" fill="var(--gpu)"/>
+        <text x="300" y="262">memory</text>
+        <circle class="node" cx="70" cy="110" r="9" fill="var(--jobs)"/>
+        <text x="22" y="86">hiring, layoffs</text>
+        <circle class="node" cx="182" cy="358" r="9" fill="var(--jobs)"/>
+        <text x="200" y="391">young workers</text>
+        <text class="k" x="200" y="20" text-anchor="middle">Questions we test, not conclusions</text>
+      </svg>
+    </div>
+  </section>
+
+  <section id="sites">
+    <h2>The sites</h2>
+    <div class="sites">
+      <a class="site gpu" href="https://gpu.secondorderdata.com/" data-hub="https://gpu.secondorderdata.com/hub.json">
+        <span class="sub">gpu.secondorderdata.com</span>
+        <h3>GPU Market Monitor</h3>
+        <p class="what">Is AI squeezing gamers? Follows NVIDIA, AMD and Intel through SEC filings, Valve's hardware survey and retail prices, and checks each company's guidance against what it reported.</p>
+        <div class="stat empty"><span class="v"></span><span class="l"></span></div>
+        <div class="meta"><span class="upd"></span><span class="go">Open the site →</span></div>
+      </a>
+      <a class="site jobs" href="https://jobs.secondorderdata.com/" data-hub="https://jobs.secondorderdata.com/hub.json">
+        <span class="sub">jobs.secondorderdata.com</span>
+        <h3>Labor Market Monitor</h3>
+        <p class="what">Who is hiring, and who is cutting? US hiring and layoffs by industry since 2001 and by state, plus which jobs AI touches most. Built from federal labor statistics and Indeed job postings.</p>
+        <div class="stat empty"><span class="v"></span><span class="l"></span></div>
+        <div class="meta"><span class="upd"></span><span class="go">Open the site →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <h2 id="how" style="margin-top:0">How it runs</h2>
+  <section class="how" aria-label="How it runs">
+    <div><div class="n">01</div><h3>Public sources only</h3><p>Every number comes from data anyone can download: SEC filings, the Bureau of Labor Statistics, the Census Bureau, Valve's hardware survey. Each site links its sources.</p></div>
+    <div><div class="n">02</div><h3>Runs on its own</h3><p>Scheduled jobs fetch new releases, rebuild the analysis and publish. Nobody has to press a button for a new quarter or a new jobs report to show up.</p></div>
+    <div><div class="n">03</div><h3>Checks before it publishes</h3><p>Written conclusions are tested against the latest data. If new numbers stop supporting a sentence, the update is held and the last checked version stays up.</p></div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>Who's behind it</h2>
+    <div>
+      <p><strong>I'm Kevin.</strong> I build these to settle questions I kept arguing about, using numbers anyone can check.</p>
+      <p>I'm open to new opportunities, and always happy to talk shop about data, markets or how these sites are built.</p>
+      <a class="mail" href="mailto:contact@secondorderdata.com">contact@secondorderdata.com</a>
+    </div>
+  </section>
+
+  <footer>Second Order Data. Built from public data. Not investment advice.</footer>
+</div>
+
+<script>
+// A site can publish /hub.json from its own build, after its claim checks pass. If the file is
+// missing or late, the card still works and just shows no live number.
+const ago = (iso) => {
+  const t = Date.parse(iso); if (!Number.isFinite(t)) return '';
+  const h = (Date.now() - t) / 36e5;
+  if (h < 0) return '';
+  if (h < 1) return 'Data refreshed under an hour ago';
+  if (h < 48) return `Data refreshed ${Math.round(h)} hour${Math.round(h) === 1 ? '' : 's'} ago`;
+  return `Data refreshed ${new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
+};
+document.querySelectorAll('[data-hub]').forEach(async (card) => {
+  try {
+    const r = await fetch(card.dataset.hub, { cache: 'no-cache' });
+    if (!r.ok) return;
+    const h = await r.json();
+    if (h.stat && h.stat.value && h.stat.label) {
+      const box = card.querySelector('.stat');
+      box.querySelector('.v').textContent = h.stat.value;
+      box.querySelector('.l').textContent = h.stat.label;
+      box.classList.remove('empty');
+    }
+    if (h.updated) card.querySelector('.upd').textContent = ago(h.updated);
+  } catch (e) { /* offline or blocked: the card stays plain */ }
+});
+</script>
+</body>
+</html>
