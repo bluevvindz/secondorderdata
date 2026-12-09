@@ -196,7 +196,7 @@ footer { padding: 24px 0 40px; font-size: 13.5px; color: var(--ink-3); }
     </div>
   </section>
 
-  <footer>Second Order Data. Built from public data. Not investment advice.</footer>
+  <footer>Second Order Data. Built from public data. Not investment advice. Visits are counted with Cloudflare Web Analytics: no cookies, no tracking of individual visitors.</footer>
 </div>
 
 <script>
@@ -225,5 +225,6 @@ document.querySelectorAll('[data-hub]').forEach(async (card) => {
   } catch (e) { /* offline or blocked: the card stays plain */ }
 });
 </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "07c10346a9344b39a2fbe1265a9425e2"}'></script>
 </body>
 </html>
