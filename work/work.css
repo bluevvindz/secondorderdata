@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light;
+  --page: #f4f2ee; --panel: #ffffff; --ink: #151412; --ink-2: #57534d; --ink-3: #6f6a62;
+  --rule: #dcd7cf; --gpu: #5b3fd9; --jobs: #c13b22;
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --page: #121110; --panel: #1b1a18; --ink: #efebe5; --ink-2: #b0a99f; --ink-3: #7f786f; --rule: #33302b; --gpu: #9d87ff; --jobs: #ff6f52; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.65 var(--font); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--c, var(--gpu)); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+body.gpu { --c: var(--gpu); } body.jobs { --c: var(--jobs); }
+header.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.mark { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
+.mark svg { width: 26px; height: 26px; }
+header.top nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; }
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c); margin: 36px 0 0; }
+h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -0.03em; margin: 10px 0 16px; font-weight: 800; }
+.lede { font-size: 19px; color: var(--ink-2); margin: 0 0 18px; }
+.visit { display: inline-block; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--c); margin-bottom: 8px; }
+h2 { font-size: 21px; letter-spacing: -0.015em; margin: 44px 0 10px; padding-top: 22px; border-top: 1px solid var(--rule); }
+p { margin: 0 0 14px; }
+ul { padding-left: 1.2em; margin: 0 0 14px; }
+li { margin: 0 0 8px; }
+li strong, p strong { color: var(--ink); }
+.muted { color: var(--ink-2); }
+.tools { font-size: 15.5px; color: var(--ink-2); }
+footer { margin-top: 56px; padding: 22px 0 40px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--ink-3); }
+@media (max-width: 420px) { .wrap { padding: 0 18px; } .lede { font-size: 17.5px; } }
