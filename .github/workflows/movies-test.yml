@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - run: python3 movies-test/wiki.py
+      - run: python3 movies-test/lineage2.py
       - name: Encrypt outputs (readable only by the private key holder) and commit
         run: |
           tar czf o.tgz out
