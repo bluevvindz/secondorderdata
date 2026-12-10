@@ -26,12 +26,11 @@ for i in range(0, len(titles), 50):
     for pg in d["query"].get("pages", []):
         if "revisions" not in pg: continue
         txt = pg["revisions"][0]["slots"]["main"]["content"]
-        m = re.search(r"\{\{\s*Infobox film(.*?)\n\}\}", txt, re.S | re.I)
+        k = re.search(r"\{\{\s*Infobox[ _]film", txt, re.I)
         rec = {"title": pg["title"], "qid": films.get(redir.get(pg["title"], pg["title"]), ("", ""))[0]}
-        if m:
-            for fld in FIELDS:
-                mm = re.search(r"\n\s*\|\s*" + fld + r"\s*=\s*(.*?)(?=\n\s*\||\Z)", m.group(1), re.S)
-                if mm: rec[fld] = mm.group(1).strip()[:600]
+        if k:
+            rec["box"] = txt[k.start():k.start()+6000]
+        rec["lead"] = re.sub(r"\{\{[^{}]*\}\}", "", txt)[:0]
         out.write(json.dumps(rec) + "\n")
     if i % 2000 == 0: print(i, flush=True)
     time.sleep(1)
