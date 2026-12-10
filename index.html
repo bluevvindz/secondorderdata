@@ -20,6 +20,7 @@
   --rule: #dcd7cf; --soft: #ebe7e0;
   --gpu: #5b3fd9; --gpu-wash: #efebff;
   --jobs: #c13b22; --jobs-wash: #fbe9e4;
+  --space: #0b6f86; --space-wash: #e2f1f4;
   --ok: #2f6b3a;
   --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --max: 1080px;
@@ -31,6 +32,7 @@
     --rule: #33302b; --soft: #23211e;
     --gpu: #9d87ff; --gpu-wash: #221c3d;
     --jobs: #ff6f52; --jobs-wash: #3a1d16;
+    --space: #5cc6dd; --space-wash: #12303a;
     --ok: #84c890;
   }
 }
@@ -71,21 +73,22 @@ h1 em { font-style: normal; color: var(--ink-3); }
 @media (prefers-reduced-motion: reduce) { .ripple .wave, .pulse { animation: none; } }
 
 h2 { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 18px; }
-.sites { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 72px; }
+.sites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-bottom: 72px; }
 .site { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--rule); border-radius: 16px; padding: 28px 28px 24px; text-decoration: none; overflow: hidden; transition: transform .15s ease, border-color .15s ease; }
 .site::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--c); }
 .site:hover { transform: translateY(-2px); border-color: var(--c); }
 .site.gpu { --c: var(--gpu); --w: var(--gpu-wash); }
 .site.jobs { --c: var(--jobs); --w: var(--jobs-wash); }
+.site.space { --c: var(--space); --w: var(--space-wash); }
 .site .sub { font-size: 13px; font-weight: 600; color: var(--c); letter-spacing: 0.02em; }
 .site h3 { font-size: 26px; letter-spacing: -0.02em; line-height: 1.15; margin: 6px 0 10px; }
 .site p.what { color: var(--ink-2); margin: 0 0 22px; }
-.stat { background: var(--w); border-radius: 12px; padding: 16px 18px; margin-top: auto; min-height: 92px; display: flex; gap: 16px; align-items: center; }
+.stat { background: var(--w); border-radius: 12px; padding: 16px 18px; margin-top: auto; min-height: 92px; display: flex; flex-direction: column; gap: 8px; }
 .stat .v { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--c); font-variant-numeric: tabular-nums; }
 .stat .l { font-size: 15px; line-height: 1.4; color: var(--ink); }
 .stat.empty { display: none; }
 .meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 13.5px; color: var(--ink-3); }
-.meta .go { color: var(--c); font-weight: 600; }
+.meta .go { color: var(--c); font-weight: 600; white-space: nowrap; }
 
 .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 44px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .how h3 { font-size: 17px; margin: 0 0 6px; letter-spacing: -0.01em; }
@@ -100,6 +103,7 @@ h2 { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: 
 .stories a { color: var(--ink); font-weight: 600; }
 footer { padding: 24px 0 40px; font-size: 13.5px; color: var(--ink-3); }
 
+@media (max-width: 1000px) { .sites { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 820px) {
   .hero { grid-template-columns: 1fr; gap: 24px; padding: 28px 0 44px; }
   .ripple { justify-self: center; max-width: 340px; }
@@ -132,7 +136,7 @@ footer { padding: 24px 0 40px; font-size: 13.5px; color: var(--ink-3); }
     <div>
       <div class="eyebrow"><span class="pulse"></span>Updates itself from public data</div>
       <h1>The headline is the first effect. <em>We go after the second.</em></h1>
-      <p class="lede">Second Order Data is where we chase questions with public numbers. We pull SEC filings, government statistics and survey data into one place, check them against the source, and dig into what happens one step out from the obvious story. AI needs chips: what does that do to gamers? Companies talk about AI constantly: is it changing who gets hired?</p>
+      <p class="lede">Second Order Data is where we chase questions with public numbers. We pull SEC filings, government statistics and survey data into one place, check them against the source, and dig into what happens one step out from the obvious story. AI needs chips: what does that do to gamers? Companies talk about AI constantly: is it changing who gets hired? Rockets became reusable: how crowded is orbit now?</p>
     </div>
     <div class="ripple" aria-hidden="true">
       <svg viewBox="0 0 400 400">
@@ -176,12 +180,19 @@ footer { padding: 24px 0 40px; font-size: 13.5px; color: var(--ink-3); }
         <div class="stat empty"><span class="v"></span><span class="l"></span></div>
         <div class="meta"><span class="upd"></span><span class="go">Open the site →</span></div>
       </a>
+      <a class="site space" href="https://space.secondorderdata.com/" data-hub="https://space.secondorderdata.com/hub.json">
+        <span class="sub">space.secondorderdata.com</span>
+        <h3>Space</h3>
+        <p class="what">What is over your head right now? Every satellite with a public orbit, plotted live in your browser, and every orbital launch since 1957: the launch race, rockets that land, and how fast orbit is filling up.</p>
+        <div class="stat empty"><span class="v"></span><span class="l"></span></div>
+        <div class="meta"><span class="upd"></span><span class="go">Open the site →</span></div>
+      </a>
     </div>
   </section>
 
   <h2 id="how" style="margin-top:0">How it runs</h2>
   <section class="how" aria-label="How it runs">
-    <div><div class="n">01</div><h3>Public sources only</h3><p>Every number comes from data anyone can download: SEC filings, the Bureau of Labor Statistics, the Census Bureau, Valve's hardware survey. Each site links its sources.</p></div>
+    <div><div class="n">01</div><h3>Public sources only</h3><p>Every number comes from data anyone can download: SEC filings, the Bureau of Labor Statistics, the Census Bureau, Valve's hardware survey, public satellite and launch catalogs. Each site links its sources.</p></div>
     <div><div class="n">02</div><h3>Runs on its own</h3><p>Scheduled jobs fetch new releases, rebuild the analysis and publish. Nobody has to press a button for a new quarter or a new jobs report to show up.</p></div>
     <div><div class="n">03</div><h3>Checks before it publishes</h3><p>Written conclusions are tested against the latest data. If new numbers stop supporting a sentence, the update is held and the last checked version stays up.</p></div>
   </section>
