@@ -1,0 +1,15 @@
+name: movies-data-test
+on:
+  push:
+    branches: [claude/project-thread-551b26]
+    paths: [movies-test/**, .github/workflows/movies-test.yml]
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 movies-test/fetch.py
+      - run: bash movies-test/imdb_netflix.sh
+      - uses: actions/upload-artifact@v4
+        with: {name: movies-out, path: out, retention-days: 3}
