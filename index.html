@@ -4,237 +4,264 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Second Order Data</title>
-<meta name="description" content="Public data, pulled together and dug into. Self-updating sites on AI and GPUs, and on US hiring and layoffs.">
+<meta name="description" content="Public data, pulled together and dug into. Self-updating sites on AI and GPUs, US hiring and layoffs, and satellites and launches.">
 <link rel="canonical" href="https://secondorderdata.com/">
 <meta property="og:title" content="Second Order Data">
-<meta property="og:description" content="Public data, pulled together and dug into. Each site updates itself.">
+<meta property="og:description" content="Public data, dug into. Each site updates itself.">
 <meta property="og:url" content="https://secondorderdata.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://secondorderdata.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050505">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face { font-family: Anton; src: url(fonts/anton-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: InterV; src: url(fonts/inter-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 :root {
-  color-scheme: light;
-  --page: #f4f2ee; --panel: #ffffff; --ink: #151412; --ink-2: #57534d; --ink-3: #6f6a62;
-  --rule: #dcd7cf; --soft: #ebe7e0;
-  --gpu: #5b3fd9; --gpu-wash: #efebff;
-  --jobs: #c13b22; --jobs-wash: #fbe9e4;
-  --space: #0b6f86; --space-wash: #e2f1f4;
-  --ok: #2f6b3a;
-  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --max: 1080px;
+  --bg: #050505; --ink: #f4f3ef; --ink-2: #c4c3be; --dim: #8e8d88; --line: rgba(255,255,255,.11);
+  --disp: Anton, Impact, 'Arial Narrow', sans-serif; --sans: InterV, system-ui, sans-serif;
+  --max: 1320px; --gut: 36px; --edge: max(var(--gut), calc((100vw - var(--max)) / 2 + var(--gut)));
+  --ease: cubic-bezier(.2,.7,.1,1);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --page: #121110; --panel: #1b1a18; --ink: #efebe5; --ink-2: #b0a99f; --ink-3: #7f786f;
-    --rule: #33302b; --soft: #23211e;
-    --gpu: #9d87ff; --gpu-wash: #221c3d;
-    --jobs: #ff6f52; --jobs-wash: #3a1d16;
-    --space: #5cc6dd; --space-wash: #12303a;
-    --ok: #84c890;
-  }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15.5px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+/* film grain, so the black reads as a surface and not a flat template */
+body::after { content: ""; position: fixed; inset: -50%; z-index: 50; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite; }
+@keyframes grain { 0% { transform: translate(0,0); } 33% { transform: translate(-3%,2%); } 66% { transform: translate(2%,-3%); } 100% { transform: translate(0,0); } }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.w { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
+.k { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--c, var(--dim)); }
+
+header { position: absolute; inset: 0 0 auto 0; z-index: 10; }
+header .w { display: flex; justify-content: space-between; align-items: center; height: 76px; font-size: 13px; }
+header b { font-family: var(--disp); font-weight: 400; font-size: 21px; letter-spacing: .05em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+header b svg { width: 22px; height: 22px; }
+header nav a { color: var(--dim); margin-left: 28px; letter-spacing: .04em; transition: color .2s; }
+header nav a:hover { color: var(--ink); }
+
+.hero { min-height: 94vh; min-height: 94svh; display: flex; align-items: flex-end; padding: 150px 0 72px; position: relative; overflow: hidden; }
+.globe { position: absolute; right: -14vw; top: 46%; width: min(86vw, 1180px); aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; }
+.globe i { position: absolute; inset: 0; background: url(img/space.jpg) center/cover; border-radius: 50%; opacity: .62;
+  -webkit-mask-image: radial-gradient(circle, #000 50%, transparent 70%); mask-image: radial-gradient(circle, #000 50%, transparent 70%);
+  animation: spin 420s linear infinite, fadein 2.2s var(--ease) both; }
+.globe::after { content: ""; position: absolute; inset: 6%; border-radius: 50%; box-shadow: 0 0 160px 30px rgba(70,140,255,.12); animation: fadein 3s var(--ease) both; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadein { from { opacity: 0; } }
+.hero .w { position: relative; width: 100%; }
+h1 { font-family: var(--disp); font-weight: 400; text-transform: uppercase; font-size: clamp(66px, 13.4vw, 216px); line-height: .86; margin: 0 0 36px; letter-spacing: -.004em; }
+h1 .ln { display: block; overflow: hidden; padding-bottom: .02em; }
+h1 .ln > span { display: block; animation: rise 1.1s var(--ease) both; }
+h1 .ln:nth-child(2) > span { animation-delay: .12s; -webkit-text-stroke: 1.5px var(--ink); color: transparent; }
+@keyframes rise { from { transform: translateY(105%); } }
+.hero p { max-width: 34em; color: var(--ink-2); font-size: 17.5px; margin: 0; animation: up 1s .35s var(--ease) both; }
+.hero .meta { margin-top: 30px; display: flex; gap: 28px; align-items: center; animation: up 1s .5s var(--ease) both; }
+.hero .meta a { color: var(--ink); border-bottom: 2px solid var(--ink); padding-bottom: 2px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+@keyframes up { from { opacity: 0; transform: translateY(18px); } }
+.live { display: inline-flex; align-items: center; gap: 10px; }
+.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: ping 2s infinite; }
+@keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
+
+.tape { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; white-space: nowrap; font-size: 13.5px; color: var(--dim); min-height: 46px; }
+.tape .run { display: inline-block; padding: 13px 0; animation: tape 70s linear infinite; }
+.tape:hover .run { animation-play-state: paused; }
+.tape span { margin-right: 64px; }
+.tape b { font-family: var(--disp); font-weight: 400; color: var(--ink); letter-spacing: .08em; margin-right: 10px; }
+.tape em { font-style: normal; color: var(--c); font-weight: 700; margin-right: 8px; }
+@keyframes tape { to { transform: translateX(-50%); } }
+
+.band { position: relative; display: grid; grid-template-columns: 1fr 1.15fr; min-height: 640px; border-bottom: 1px solid var(--line); overflow: hidden; isolation: isolate; }
+.band .txt { padding: 88px 56px 72px var(--edge); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; position: relative; z-index: 2; }
+.band .pic { position: relative; overflow: hidden; background: #000; }
+.band .pic i { position: absolute; inset: -4%; background: var(--img) center/cover no-repeat; transform: scale(1.02); transition: transform 1.4s var(--ease), filter .6s; filter: saturate(.85) brightness(.9); will-change: transform; }
+.band:hover .pic i { transform: scale(1.07); filter: saturate(1.05) brightness(1.05); }
+.band .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 0%, rgba(5,5,5,.55) 16%, transparent 42%), linear-gradient(0deg, rgba(5,5,5,.6), transparent 30%); }
+.band.flip { grid-template-columns: 1.15fr 1fr; }
+.band.flip .txt { order: 2; padding: 88px var(--edge) 72px 56px; }
+.band.flip .pic::after { background: linear-gradient(270deg, var(--bg) 0%, rgba(5,5,5,.55) 16%, transparent 42%), linear-gradient(0deg, rgba(5,5,5,.6), transparent 30%); }
+.band .ghost { position: absolute; z-index: 1; bottom: -.18em; font-family: var(--disp); font-size: clamp(220px, 30vw, 460px); line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.07); pointer-events: none; left: calc(var(--edge) - .04em); }
+.band.flip .ghost { left: auto; right: calc(var(--edge) - .04em); }
+.band h2 { font-family: var(--disp); font-weight: 400; text-transform: uppercase; font-size: clamp(48px, 6.4vw, 96px); line-height: .88; margin: 16px 0 18px; }
+.band .d { color: var(--ink-2); max-width: 30em; margin: 0; font-size: 16px; }
+.band .stat:not(.on) { display: none; }
+.band .v { font-family: var(--disp); font-size: clamp(80px, 10vw, 156px); line-height: .86; color: var(--c); font-variant-numeric: tabular-nums; text-shadow: 0 0 60px color-mix(in srgb, var(--c) 35%, transparent); }
+.band .l { max-width: 31em; margin-top: 14px; color: var(--ink); font-size: 15.5px; }
+.band .foot { display: flex; gap: 26px; align-items: center; margin-top: 26px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.band .go { color: var(--ink); font-weight: 600; display: inline-flex; gap: 10px; align-items: center; border-bottom: 2px solid var(--c); padding-bottom: 3px; }
+.band .go svg { width: 14px; height: 14px; transition: transform .35s var(--ease); }
+.band:hover .go { color: var(--c); } .band:hover .go svg { transform: translateX(6px); }
+.gpu { --c: #a48bff; } .jobs { --c: #ff7a4d; } .space { --c: #5cd0ff; }
+
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.rv.in { opacity: 1; transform: none; }
+.rv.d1 { transition-delay: .08s; } .rv.d2 { transition-delay: .16s; } .rv.d3 { transition-delay: .24s; }
+
+.how { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+.how > div { padding: 64px 40px 64px 0; } .how > div + div { padding-left: 40px; border-left: 1px solid var(--line); }
+.how .n { font-family: var(--disp); font-size: 64px; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.35); }
+.how h3 { font-family: var(--disp); font-weight: 400; text-transform: uppercase; font-size: 32px; margin: 16px 0 12px; letter-spacing: .01em; }
+.how p { color: var(--dim); margin: 0; }
+.stories { color: var(--dim); margin: 0; padding: 28px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.stories a { color: var(--ink); border-bottom: 1px solid var(--dim); transition: border-color .2s; } .stories a:hover { border-color: var(--ink); }
+
+.me { padding: 96px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; }
+.me > * { min-width: 0; }
+.me .big { font-family: var(--disp); text-transform: uppercase; font-size: clamp(52px, 7vw, 108px); line-height: .88; }
+.me .big span { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.me p { color: var(--ink-2); margin: 0 0 16px; font-size: 16.5px; } .me p strong { color: var(--ink); font-weight: 600; }
+.me a.mail { display: inline-block; margin-top: 8px; font-family: var(--disp); font-size: clamp(22px, 2.6vw, 34px); text-transform: uppercase; letter-spacing: .02em; border-bottom: 3px solid var(--ink); transition: color .2s, border-color .2s; }
+.me a.mail:hover { color: #5cd0ff; border-color: #5cd0ff; }
+footer { padding: 26px 0 52px; color: var(--dim); font-size: 12.5px; }
+
+@media (max-width: 900px) {
+  :root { --gut: 20px; }
+  header nav { display: none; }
+  .hero { min-height: 0; padding: 124px 0 52px; }
+  .globe { width: 135vw; right: -52vw; top: 36%; }
+  .globe i { opacity: .5; }
+  .hero p { font-size: 16.5px; }
+  .band, .band.flip { grid-template-columns: 1fr; min-height: 0; }
+  .band .pic { height: 260px; order: -1; }
+  .band .txt, .band.flip .txt { order: 2; padding: 30px var(--gut) 52px; gap: 28px; }
+  .band .pic::after, .band.flip .pic::after { background: linear-gradient(0deg, var(--bg) 0%, rgba(5,5,5,.4) 30%, transparent 60%); }
+  .band .ghost { display: none; }
+  .how { grid-template-columns: 1fr; }
+  .how > div, .how > div + div { padding: 36px 0; border-left: 0; } .how > div + div { border-top: 1px solid var(--line); }
+  .me { grid-template-columns: 1fr; gap: 28px; padding: 60px 0; }
 }
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 var(--font); overflow-x: clip; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--gpu); outline-offset: 3px; border-radius: 4px; }
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-
-header.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-.mark { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
-.mark svg { width: 26px; height: 26px; }
-nav.top a { color: var(--ink-2); text-decoration: none; margin-left: 20px; font-size: 15px; }
-nav.top a:hover { color: var(--ink); }
-
-.hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; padding: 56px 0 64px; }
-.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
-.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 var(--ok); animation: pulse 2.4s infinite; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent); } 70% { box-shadow: 0 0 0 9px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
-h1 { font-size: clamp(40px, 6.4vw, 72px); line-height: 1.02; letter-spacing: -0.035em; margin: 16px 0 20px; font-weight: 800; }
-h1 em { font-style: normal; color: var(--ink-3); }
-.lede { font-size: 19px; color: var(--ink-2); max-width: 36em; margin: 0; }
-
-/* the ripple: a first-order event and the effects one step out */
-
-.ripple { position: relative; aspect-ratio: 1; max-width: 400px; width: 100%; justify-self: end; }
-.ripple svg { width: 100%; height: 100%; overflow: visible; }
-.ripple .ring { fill: none; stroke: var(--rule); stroke-width: 1.2; }
-.ripple .ring.r2 { stroke-dasharray: 3 5; }
-.ripple .wave { fill: none; stroke: var(--gpu); stroke-width: 1.5; opacity: 0; transform-origin: 200px 200px; animation: wave 6s ease-out infinite; }
-.ripple .wave.w2 { animation-delay: 3s; stroke: var(--jobs); }
-@keyframes wave { 0% { transform: scale(0.15); opacity: 0.9; } 100% { transform: scale(1); opacity: 0; } }
-.ripple .core { fill: var(--ink); }
-.ripple .node { stroke: var(--panel); stroke-width: 3; }
-.ripple text { font: 600 12.5px var(--font); fill: var(--ink-2); }
-.ripple text.k { fill: var(--ink-3); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
-@media (prefers-reduced-motion: reduce) { .ripple .wave, .pulse { animation: none; } }
-
-h2 { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 18px; }
-.sites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-bottom: 72px; }
-.site { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--rule); border-radius: 16px; padding: 28px 28px 24px; text-decoration: none; overflow: hidden; transition: transform .15s ease, border-color .15s ease; }
-.site::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--c); }
-.site:hover { transform: translateY(-2px); border-color: var(--c); }
-.site.gpu { --c: var(--gpu); --w: var(--gpu-wash); }
-.site.jobs { --c: var(--jobs); --w: var(--jobs-wash); }
-.site.space { --c: var(--space); --w: var(--space-wash); }
-.site .sub { font-size: 13px; font-weight: 600; color: var(--c); letter-spacing: 0.02em; }
-.site h3 { font-size: 26px; letter-spacing: -0.02em; line-height: 1.15; margin: 6px 0 10px; }
-.site p.what { color: var(--ink-2); margin: 0 0 22px; }
-.stat { background: var(--w); border-radius: 12px; padding: 16px 18px; margin-top: auto; min-height: 92px; display: flex; flex-direction: column; gap: 8px; }
-.stat .v { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--c); font-variant-numeric: tabular-nums; }
-.stat .l { font-size: 15px; line-height: 1.4; color: var(--ink); }
-.stat.empty { display: none; }
-.meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 13.5px; color: var(--ink-3); }
-.meta .go { color: var(--c); font-weight: 600; white-space: nowrap; }
-
-.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 44px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.how h3 { font-size: 17px; margin: 0 0 6px; letter-spacing: -0.01em; }
-.how p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
-.how .n { font-size: 13px; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-
-.about { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; padding: 64px 0; }
-.about p { margin: 0 0 12px; color: var(--ink-2); }
-.about p strong { color: var(--ink); }
-.mail { display: inline-block; margin-top: 6px; font-weight: 700; font-size: 19px; text-decoration: none; border-bottom: 2px solid var(--gpu); }
-.stories { margin: 18px 0 0; font-size: 15.5px; color: var(--ink-2); }
-.stories a { color: var(--ink); font-weight: 600; }
-footer { padding: 24px 0 40px; font-size: 13.5px; color: var(--ink-3); }
-
-@media (max-width: 1000px) { .sites { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 820px) {
-  .hero { grid-template-columns: 1fr; gap: 24px; padding: 28px 0 44px; }
-  .ripple { justify-self: center; max-width: 340px; }
-  .ripple text { font-size: 15px; }
-  .ripple text.k { font-size: 13px; }
-  .sites, .how, .about { grid-template-columns: 1fr; }
-  .about { gap: 8px; padding: 48px 0; }
-  .how { gap: 20px; }
-  nav.top a:not(:last-child) { display: none; }
-}
-@media (max-width: 420px) {
-  .wrap { padding: 0 18px; }
-  .site { padding: 24px 20px 20px; }
-  .stat .v { font-size: 36px; }
-  .lede { font-size: 17.5px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv { opacity: 1; transform: none; }
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="mark" href="/" aria-label="Second Order Data home">
-      <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.5" fill="currentColor"/><circle cx="13" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/></svg>
-      Second Order Data
-    </a>
-    <nav class="top"><a href="#sites">Sites</a><a href="#how">How it runs</a><a href="#about">Contact</a></nav>
-  </header>
+<header><div class="w">
+  <b><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.5" fill="currentColor"/><circle cx="13" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/></svg>Second Order Data</b>
+  <nav><a href="#sites">Sites</a><a href="#how">How it runs</a><a href="#me">Contact</a></nav>
+</div></header>
 
-  <section class="hero">
-    <div>
-      <div class="eyebrow"><span class="pulse"></span>Updates itself from public data</div>
-      <h1>The headline is the first effect. <em>We go after the second.</em></h1>
-      <p class="lede">Second Order Data is where we chase questions with public numbers. We pull SEC filings, government statistics and survey data into one place, check them against the source, and dig into what happens one step out from the obvious story. AI needs chips: what does that do to gamers? Companies talk about AI constantly: is it changing who gets hired? Rockets became reusable: how crowded is orbit now?</p>
-    </div>
-    <div class="ripple" aria-hidden="true">
-      <svg viewBox="0 0 400 400">
-        <circle class="ring" cx="200" cy="200" r="78"/>
-        <circle class="ring r2" cx="200" cy="200" r="160"/>
-        <circle class="wave" cx="200" cy="200" r="190"/>
-        <circle class="wave w2" cx="200" cy="200" r="190"/>
-        <circle class="core" cx="200" cy="200" r="13"/>
-        <text x="200" y="238" text-anchor="middle">AI boom</text>
-        <circle class="node" cx="255" cy="145" r="8" fill="var(--gpu)"/>
-        <text x="268" y="140">Big Tech capex</text>
-        <circle class="node" cx="139" cy="250" r="8" fill="var(--jobs)"/>
-        <text x="40" y="273">AI exposure</text>
-        <circle class="node" cx="323" cy="99" r="9" fill="var(--gpu)"/>
-        <text x="296" y="74">gamers</text>
-        <circle class="node" cx="352" cy="230" r="9" fill="var(--gpu)"/>
-        <text x="300" y="262">memory</text>
-        <circle class="node" cx="70" cy="110" r="9" fill="var(--jobs)"/>
-        <text x="22" y="86">hiring, layoffs</text>
-        <circle class="node" cx="182" cy="358" r="9" fill="var(--jobs)"/>
-        <text x="200" y="391">young workers</text>
-        <text class="k" x="200" y="20" text-anchor="middle">Questions we test, not conclusions</text>
-      </svg>
-    </div>
-  </section>
+<section class="hero">
+  <div class="globe" aria-hidden="true"><i></i></div>
+  <div class="w">
+    <h1><span class="ln"><span>Public data</span></span> <span class="ln"><span>dug into</span></span></h1>
+    <p>We pull filings, government statistics and public catalogs into one place, check them against the source, and follow what happens one step past the headline. Each site fetches, checks and publishes on its own.</p>
+    <div class="meta"><a href="#sites">See the sites</a><span class="k live">3 sites, updating</span></div>
+  </div>
+</section>
 
-  <section id="sites">
-    <h2>The sites</h2>
-    <div class="sites">
-      <a class="site gpu" href="https://gpu.secondorderdata.com/" data-hub="https://gpu.secondorderdata.com/hub.json">
-        <span class="sub">gpu.secondorderdata.com</span>
-        <h3>GPU Market Monitor</h3>
-        <p class="what">Is AI squeezing gamers? Follows NVIDIA, AMD and Intel through SEC filings, Valve's hardware survey and retail prices, and checks each company's guidance against what it reported.</p>
-        <div class="stat empty"><span class="v"></span><span class="l"></span></div>
-        <div class="meta"><span class="upd"></span><span class="go">Open the site →</span></div>
-      </a>
-      <a class="site jobs" href="https://jobs.secondorderdata.com/" data-hub="https://jobs.secondorderdata.com/hub.json">
-        <span class="sub">jobs.secondorderdata.com</span>
-        <h3>Labor Market Monitor</h3>
-        <p class="what">Who is hiring, and who is cutting? US hiring and layoffs by industry since 2001 and by state, plus which jobs AI touches most. Built from federal labor statistics and Indeed job postings.</p>
-        <div class="stat empty"><span class="v"></span><span class="l"></span></div>
-        <div class="meta"><span class="upd"></span><span class="go">Open the site →</span></div>
-      </a>
-      <a class="site space" href="https://space.secondorderdata.com/" data-hub="https://space.secondorderdata.com/hub.json">
-        <span class="sub">space.secondorderdata.com</span>
-        <h3>Space</h3>
-        <p class="what">What is over your head right now? Every satellite with a public orbit, plotted live in your browser, and every orbital launch since 1957: the launch race, rockets that land, and how fast orbit is filling up.</p>
-        <div class="stat empty"><span class="v"></span><span class="l"></span></div>
-        <div class="meta"><span class="upd"></span><span class="go">Open the site →</span></div>
-      </a>
-    </div>
-  </section>
+<div class="tape" aria-hidden="true"><div class="run" id="tape"></div></div>
 
-  <h2 id="how" style="margin-top:0">How it runs</h2>
-  <section class="how" aria-label="How it runs">
-    <div><div class="n">01</div><h3>Public sources only</h3><p>Every number comes from data anyone can download: SEC filings, the Bureau of Labor Statistics, the Census Bureau, Valve's hardware survey, public satellite and launch catalogs. Each site links its sources.</p></div>
-    <div><div class="n">02</div><h3>Runs on its own</h3><p>Scheduled jobs fetch new releases, rebuild the analysis and publish. Nobody has to press a button for a new quarter or a new jobs report to show up.</p></div>
-    <div><div class="n">03</div><h3>Checks before it publishes</h3><p>Written conclusions are tested against the latest data. If new numbers stop supporting a sentence, the update is held and the last checked version stays up.</p></div>
+<main id="sites">
+  <a class="band gpu" href="https://gpu.secondorderdata.com/" data-hub="https://gpu.secondorderdata.com/hub.json">
+    <div class="txt">
+      <div><span class="k rv">01 · Chips</span><h2 class="rv d1">GPU Market<br>Monitor</h2><p class="d rv d2">NVIDIA, AMD and Intel through SEC filings, Steam's hardware survey and retail prices. Is the AI boom squeezing gamers?</p></div>
+      <div class="stat rv d2"><div class="v" data-v></div><div class="l" data-l></div></div>
+      <div class="foot rv d3"><span class="go">Open site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span data-u></span></div>
+    </div>
+    <div class="pic" aria-hidden="true"><i style="--img:url(img/gpu.jpg); background-position: right center"></i></div>
+    <span class="ghost" aria-hidden="true">01</span>
+  </a>
+  <a class="band jobs flip" href="https://jobs.secondorderdata.com/" data-hub="https://jobs.secondorderdata.com/hub.json">
+    <div class="txt">
+      <div><span class="k rv">02 · Work</span><h2 class="rv d1">Labor Market<br>Monitor</h2><p class="d rv d2">US hiring and layoffs by industry since 2001 and by state, plus which jobs AI touches most. Built from federal labor statistics and Indeed job postings.</p></div>
+      <div class="stat rv d2"><div class="v" data-v></div><div class="l" data-l></div></div>
+      <div class="foot rv d3"><span class="go">Open site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span data-u></span></div>
+    </div>
+    <div class="pic" aria-hidden="true"><i style="--img:url(img/jobs.jpg)"></i></div>
+    <span class="ghost" aria-hidden="true">02</span>
+  </a>
+  <a class="band space" href="https://space.secondorderdata.com/" data-hub="https://space.secondorderdata.com/hub.json">
+    <div class="txt">
+      <div><span class="k rv">03 · Orbit</span><h2 class="rv d1">Space</h2><p class="d rv d2">Working satellites plotted live where their orbits put them, and every orbital launch since 1957.</p></div>
+      <div class="stat rv d2"><div class="v" data-v></div><div class="l" data-l></div></div>
+      <div class="foot rv d3"><span class="go">Open site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span data-u></span></div>
+    </div>
+    <div class="pic" aria-hidden="true"><i style="--img:url(img/space.jpg)"></i></div>
+    <span class="ghost" aria-hidden="true">03</span>
+  </a>
+</main>
+
+<div class="w">
+  <section class="how" id="how">
+    <div class="rv"><div class="n">01</div><h3>Public data only</h3><p>SEC filings, the Bureau of Labor Statistics, the Census Bureau, Valve's hardware survey, Indeed job postings, retail price trackers, public satellite and launch catalogs. Each site links its sources.</p></div>
+    <div class="rv d1"><div class="n">02</div><h3>Runs on its own</h3><p>Scheduled jobs fetch new releases, rebuild the analysis and publish. A new quarter or jobs report shows up without anyone touching it.</p></div>
+    <div class="rv d2"><div class="n">03</div><h3>Checks before it publishes</h3><p>Written conclusions are tested against the latest data. If new numbers stop supporting a sentence, the update is held and the last checked version stays up.</p></div>
   </section>
   <p class="stories">How each one was built and how it stays accurate: <a href="/work/gpu/">GPU Market Monitor</a> · <a href="/work/jobs/">Labor Market Monitor</a></p>
-
-  <section id="about" class="about">
-    <h2>Who's behind it</h2>
-    <div>
-      <p><strong>I'm Kevin.</strong> I build these to settle questions I kept arguing about, using numbers anyone can check.</p>
-      <p>I'm open to new opportunities, and always happy to talk shop about data, markets or how these sites are built.</p>
+  <section class="me" id="me">
+    <div class="big rv">Built by<br><span>Kevin</span></div>
+    <div class="rv d1">
+      <p><strong>I build these to settle questions I kept arguing about,</strong> using numbers anyone can check.</p>
+      <p>Open to new opportunities, and always up for talking data, markets or how these are built.</p>
       <a class="mail" href="mailto:contact@secondorderdata.com">contact@secondorderdata.com</a>
     </div>
   </section>
-
   <footer>Second Order Data. Built from public data. Not investment advice. Visits are counted with Cloudflare Web Analytics: no cookies, no tracking of individual visitors.</footer>
 </div>
 
 <script>
-// A site can publish /hub.json from its own build, after its claim checks pass. If the file is
-// missing or late, the card still works and just shows no live number.
+// Live numbers: each site builds /hub.json after its own claim checks pass. A missing file leaves
+// that band without a number. Nothing below is typed in by hand.
+const SITES = [['gpu', 'GPU', '#a48bff'], ['jobs', 'JOBS', '#ff7a4d'], ['space', 'SPACE', '#5cd0ff']];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ago = (iso) => {
   const t = Date.parse(iso); if (!Number.isFinite(t)) return '';
-  const h = (Date.now() - t) / 36e5;
-  if (h < 0) return '';
-  if (h < 1) return 'Data refreshed under an hour ago';
-  if (h < 48) return `Data refreshed ${Math.round(h)} hour${Math.round(h) === 1 ? '' : 's'} ago`;
-  return `Data refreshed ${new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
+  const h = (Date.now() - t) / 36e5; if (h < 0) return '';
+  if (h < 1) return 'Updated under an hour ago';
+  if (h < 48) return `Updated ${Math.round(h)} hour${Math.round(h) === 1 ? '' : 's'} ago`;
+  return 'Updated ' + new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 };
-document.querySelectorAll('[data-hub]').forEach(async (card) => {
+// Count up to the published value, then set the exact published text.
+function countUp(el, text) {
+  const m = text.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);
+  if (!m || reduce) { el.textContent = text; return; }
+  const [, pre, num, post] = m, target = parseFloat(num.replace(/,/g, '')), dec = (num.split('.')[1] || '').length, comma = num.includes(',');
+  const fmt = (x) => { const s = x.toFixed(dec); return comma ? Number(s).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : s; };
+  const t0 = performance.now(), dur = 1400;
+  const step = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = pre + fmt(target * e) + post; if (p < 1) requestAnimationFrame(step); else el.textContent = text; };
+  requestAnimationFrame(step);
+}
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  const v = e.target.querySelector?.('[data-v]'); if (v && v.dataset.text) countUp(v, v.dataset.text);
+}), { threshold: 0.15 });
+document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+const tape = document.getElementById('tape'), items = {};
+const drawTape = () => {
+  const s = SITES.filter(([k]) => items[k]).map(([k, n, c]) => `<span><b>${n}</b><em style="--c:${c}">${items[k][0]}</em>${items[k][1]}</span>`).join('');
+  tape.innerHTML = s ? s + s + s + s : '';
+};
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+document.querySelectorAll('[data-hub]').forEach(async (band) => {
   try {
-    const r = await fetch(card.dataset.hub, { cache: 'no-cache' });
-    if (!r.ok) return;
-    const h = await r.json();
-    if (h.stat && h.stat.value && h.stat.label) {
-      const box = card.querySelector('.stat');
-      box.querySelector('.v').textContent = h.stat.value;
-      box.querySelector('.l').textContent = h.stat.label;
-      box.classList.remove('empty');
+    const r = await fetch(band.dataset.hub, { cache: 'no-cache' }); if (!r.ok) return;
+    const h = await r.json(), key = band.classList[1];
+    if (h.stat?.value && h.stat?.label) {
+      const v = band.querySelector('[data-v]'), stat = band.querySelector('.stat');
+      v.dataset.text = h.stat.value; v.textContent = h.stat.value;
+      band.querySelector('[data-l]').textContent = h.stat.label;
+      stat.classList.add('on');
+      if (stat.classList.contains('in')) countUp(v, h.stat.value);
+      items[key] = [esc(h.stat.value), esc(h.stat.label)]; drawTape();
     }
-    if (h.updated) card.querySelector('.upd').textContent = ago(h.updated);
-  } catch (e) { /* offline or blocked: the card stays plain */ }
+    if (h.updated) band.querySelector('[data-u]').textContent = ago(h.updated);
+  } catch (e) { /* offline or blocked: the band stays plain */ }
 });
+// Slow parallax on the band images (desktop only).
+if (!reduce && matchMedia('(min-width: 901px)').matches) {
+  const pics = [...document.querySelectorAll('.band .pic i')];
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => { pics.forEach((p) => { const r = p.parentElement.getBoundingClientRect(); const y = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; p.style.translate = `0 ${(-y * 30).toFixed(1)}px`; }); ticking = false; });
+  }, { passive: true });
+}
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "07c10346a9344b39a2fbe1265a9425e2"}'></script>
 </body>
