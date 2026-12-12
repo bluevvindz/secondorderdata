@@ -28,7 +28,7 @@ test('current v1 feeds render their value and label as published', () => {
     assert.equal(h.value, f.stat.value);
     assert.equal(h.label, f.stat.label);
     assert.equal(h.outdated, false);
-    assert.match(h.rebuilt, /^Site rebuilt \d+ hours? ago$/);
+    assert.match(h.rebuilt, /^Site updated \d+ hours? ago$/);
   }
 });
 
@@ -39,17 +39,17 @@ test('v1 as_of is never shown as the period (GPU chart bucket 2026-07-01 vs quar
 });
 
 test('the meta line says when the site was rebuilt, not that the data is new', () => {
-  assert.equal(rebuiltText(NOW - 10 * 60e3, NOW), 'Site rebuilt under an hour ago');
-  assert.equal(rebuiltText(NOW - 1 * H, NOW), 'Site rebuilt 1 hour ago');
-  assert.equal(rebuiltText(NOW - 47 * H, NOW), 'Site rebuilt 47 hours ago');
-  assert.equal(rebuiltText(NOW - 72 * H, NOW), 'Site rebuilt Dec 9, 2026');
+  assert.equal(rebuiltText(NOW - 10 * 60e3, NOW), 'Site updated under an hour ago');
+  assert.equal(rebuiltText(NOW - 1 * H, NOW), 'Site updated 1 hour ago');
+  assert.equal(rebuiltText(NOW - 47 * H, NOW), 'Site updated 47 hours ago');
+  assert.equal(rebuiltText(NOW - 72 * H, NOW), 'Site updated Dec 9, 2026');
 });
 
 test('a site that stopped rebuilding is marked out of date, with its own cadence when given', () => {
   const old = { ...spaceV1, updated: iso(NOW - 49 * H) };
   const h = parseHub(old, { now: NOW, host: 'space.secondorderdata.com' });
   assert.equal(h.outdated, true);
-  assert.equal(h.rebuilt, 'Not rebuilt since Dec 10, 2026');
+  assert.equal(h.rebuilt, 'Not updated since Dec 10, 2026');
   assert.equal(h.value, '17,687', 'the number stays: its label names its own date');
   // boundary: exactly 2x cadence is not yet late
   assert.equal(parseHub({ ...spaceV1, updated: iso(NOW - 48 * H) }, { now: NOW }).outdated, false);
@@ -85,7 +85,7 @@ test('legacy and partial feeds: no version, no stat, missing fields', () => {
   const noVersion = parseHub({ name: 'x', updated: iso(NOW - H), stat: { value: '1', label: 'one thing.' } }, { now: NOW });
   assert.equal(noVersion.ok, true); assert.equal(noVersion.value, '1');
   const noStat = parseHub({ version: 1, updated: iso(NOW - H), stat: null }, { now: NOW });
-  assert.equal(noStat.ok, true); assert.equal(noStat.value, ''); assert.match(noStat.rebuilt, /rebuilt/);
+  assert.equal(noStat.ok, true); assert.equal(noStat.value, ''); assert.match(noStat.rebuilt, /updated/);
   const noUpdated = parseHub({ version: 1, stat: { value: '1', label: 'one.' } }, { now: NOW });
   assert.equal(noUpdated.rebuilt, ''); assert.equal(noUpdated.outdated, false);
   const halfStat = parseHub({ version: 1, stat: { value: '1' } }, { now: NOW });
@@ -115,7 +115,7 @@ test('bad text and bad dates are dropped, never cut or trusted', () => {
   const future = parseHub({ ...spaceV1, updated: iso(NOW + 5 * H) }, { now: NOW });
   assert.equal(future.rebuilt, ''); assert.equal(future.outdated, false);
   const skew = parseHub({ ...spaceV1, updated: iso(NOW + 10 * 60e3) }, { now: NOW });
-  assert.equal(skew.rebuilt, 'Site rebuilt under an hour ago');
+  assert.equal(skew.rebuilt, 'Site updated under an hour ago');
   const garbage = parseHub({ ...spaceV1, updated: 'yesterday' }, { now: NOW });
   assert.equal(garbage.rebuilt, '');
 });
@@ -164,7 +164,7 @@ test('one broken card does not disturb the others', async () => {
   assert.equal(g.querySelector('.stat').querySelector('.p').hidden, true);
   assert.equal(j.querySelector('.stat').classList.contains('empty'), true, 'failed card stays plain');
   assert.equal(j.querySelector('.upd').textContent, '');
-  assert.equal(s.querySelector('.upd').textContent, 'Not rebuilt since Dec 8, 2026');
+  assert.equal(s.querySelector('.upd').textContent, 'Not updated since Dec 8, 2026');
   assert.equal(s.querySelector('.upd').classList.contains('late'), true);
 });
 

@@ -9,7 +9,7 @@ the card shows no number. Nothing on this page is hardcoded data.
 `hub.js` reads the feeds (`index.html` calls its `loadAll()`), and states the feed contract at the
 top: version 1 fields stay valid, version 2 adds optional `expect_every_hours`, `stat.period_end`,
 `stat.period_label`, `stat.stale` and `stat.stale_reason`. Each card validates and fails on its own.
-The card's meta line says when the site was last rebuilt; the number's own label names its period.
+The card's meta line says when the site last updated; the number's own label names its period.
 Tests: `node --test hub.test.mjs` (current, out-of-date, stale-source, legacy, newer-version,
 wrong-site, bad-date, broken and timed-out feeds).
 

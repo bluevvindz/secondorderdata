@@ -5,7 +5,8 @@
 //
 // Feed contract (version 1 fields stay valid; version 2 only adds optional fields):
 //   name, url                 the site
-//   updated                   ISO time the site build finished (when the site was last rebuilt)
+//   updated                   ISO time of the data snapshot behind the deployed build (each pipeline run
+//                             stamps it, so it says when the site last updated, not that the data is new)
 //   expect_every_hours        v2, optional: normal rebuild cadence; a card is marked out of date
 //                             once `updated` is older than twice this (default 24 h, so 48 h)
 //   stat.value, stat.label    the number and the sentence, printed as is; the label names its own period
@@ -39,15 +40,15 @@ const day = (ms) => new Date(ms).toLocaleDateString('en-US', { month: 'short', d
 
 export function rebuiltText(updatedMs, nowMs) {
   const h = (nowMs - updatedMs) / HOUR;
-  if (h < 1) return 'Site rebuilt under an hour ago';
-  if (h < 48) { const n = Math.round(h); return `Site rebuilt ${n} hour${n === 1 ? '' : 's'} ago`; }
-  return `Site rebuilt ${day(updatedMs)}`;
+  if (h < 1) return 'Site updated under an hour ago';
+  if (h < 48) { const n = Math.round(h); return `Site updated ${n} hour${n === 1 ? '' : 's'} ago`; }
+  return `Site updated ${day(updatedMs)}`;
 }
 
 // Returns what a card should show, or { ok: false, why } when the feed can't be used at all.
 //   value, label   '' when the feed has no usable stat (the card then shows no number)
 //   period         '' or the period in words, only when the label doesn't already contain it
-//   rebuilt        '' or the "Site rebuilt ..." line
+//   rebuilt        '' or the "Site updated ..." line
 //   outdated       true when the site hasn't rebuilt for longer than its own cadence allows
 //   sourceNote     '' or the feed's own note that its source data is older than usual
 export function parseHub(raw, { now = Date.now(), host = '' } = {}) {
@@ -72,7 +73,7 @@ export function parseHub(raw, { now = Date.now(), host = '' } = {}) {
     const cadence = Number.isFinite(every) && every > 0 ? Math.min(Math.max(every, 1), 24 * 40) : 24;
     if (now - updated > 2 * cadence * HOUR) {
       out.outdated = true;
-      out.rebuilt = `Not rebuilt since ${day(updated)}`;
+      out.rebuilt = `Not updated since ${day(updated)}`;
     }
   }
 

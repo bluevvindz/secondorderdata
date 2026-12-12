@@ -27,7 +27,7 @@
   <main>
     <p class="kicker">Project story · Labor Market Monitor</p>
     <h1>Who is hiring, who is cutting, and when did it turn?</h1>
-    <p class="lede">The monthly jobs report gives one national number, and the headlines argue about it. I wanted to see underneath it: which industries and states are hiring or cutting, how today compares with past downturns and booms, and which jobs researchers rate as most exposed to AI. The site pulls that together from federal data and job postings and keeps it current on its own.</p>
+    <p class="lede">The monthly jobs report gives one national number, and the headlines argue about it. I wanted to see underneath it: which industries and states are hiring or cutting, how today compares with past downturns and booms, and which jobs a 2023 study rated as most exposed to AI. The site pulls that together from federal data and job postings and keeps it current on its own.</p>
     <a class="visit" href="https://jobs.secondorderdata.com/">Open jobs.secondorderdata.com →</a>
 
     <h2>What's on it</h2>
@@ -35,7 +35,7 @@
       <li><strong>Industries.</strong> Pick an industry and see its jobs, openings, hiring and layoffs through each era, from the early-2000s recession to now.</li>
       <li><strong>States.</strong> Unemployment state by state, month by month, so you can see where a slowdown starts and how far it spreads.</li>
       <li><strong>Young workers.</strong> How people early in their careers are doing compared with everyone else.</li>
-      <li><strong>Data you can take.</strong> Every dataset behind the charts can be downloaded, with how current each source is.</li>
+      <li><strong>Data you can take.</strong> The datasets behind the charts can be downloaded, with how current each source is.</li>
     </ul>
     <p class="muted">The site is still growing. New sources are being added, and each one has to pass the same checks before it shows up.</p>
 
@@ -43,7 +43,7 @@
     <ul>
       <li><strong>It runs itself.</strong> It looks for new releases from the Bureau of Labor Statistics and Indeed's Hiring Lab at least once a day, and publishes them without anyone pressing a button.</li>
       <li><strong>It checks its numbers against the official release.</strong> A set of figures copied by hand from the BLS release tables has to come out of the pipeline unchanged, allowing only for the normal revisions.</li>
-      <li><strong>It refuses bad data.</strong> Values must sit in plausible ranges, and a source that suddenly loads nothing or shrinks by more than a quarter stops the run. A single value that jumps far more than its series usually moves is held back from the charts and downloads while the rest of the site keeps updating. It goes back in when the next release confirms the move, a revised figure passes the check, or a person reviews it. Held values are listed in a public file with the reason, and a held month shows as a gap rather than being filled in.</li>
+      <li><strong>It refuses bad data.</strong> Values must sit in plausible ranges, and a source that suddenly loads nothing or shrinks by more than a quarter stops the run. A single value that jumps far more than its series usually moves is held back from the charts and downloads while the rest of the site keeps updating. It goes back in when the next release confirms the move, a revised figure passes the check, or a person reviews it. Held values are listed in a public file with the size of the jump, and a held value is left blank rather than filled in.</li>
       <li><strong>Sentences are tested too.</strong> Sentences with numbers in them are rewritten from the data on every run. Fixed sentences have a check, and if the data stops supporting one, nothing publishes. The site keeps its last good version and I get an alert.</li>
     </ul>
 
@@ -56,7 +56,7 @@
     </ul>
 
     <h2>Under the hood</h2>
-    <p class="tools">Python pulls the BLS and Indeed data. SQL models in dbt on DuckDB shape and test it. GitHub Actions runs it on a schedule, and the static site rebuilds on each run. The code is public on <a href="https://github.com/bluevvindz/labor-market-monitor">GitHub</a>.</p>
+    <p class="tools">Python pulls the federal, Indeed and other source data. SQL models in dbt on DuckDB shape and test it. GitHub Actions runs it on a schedule, and the static site rebuilds on each run. The code is public on <a href="https://github.com/bluevvindz/labor-market-monitor">GitHub</a>.</p>
   </main>
 
   <footer>Built by Kevin. Questions or corrections: <a href="mailto:contact@secondorderdata.com">contact@secondorderdata.com</a>. <a href="/">More from Second Order Data</a>.</footer>
