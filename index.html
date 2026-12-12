@@ -87,9 +87,12 @@ h1 .ln:nth-child(2) > span { animation-delay: .12s; -webkit-text-stroke: 1.5px v
 .band.flip .ghost { left: auto; right: calc(var(--edge) - .04em); }
 .band h2 { font-family: var(--disp); font-weight: 400; text-transform: uppercase; font-size: clamp(48px, 6.4vw, 96px); line-height: .88; margin: 16px 0 18px; }
 .band .d { color: var(--ink-2); max-width: 30em; margin: 0; font-size: 16px; }
-.band .stat:not(.on) { display: none; }
+.band .stat.empty { display: none; }
 .band .v { font-family: var(--disp); font-size: clamp(80px, 10vw, 156px); line-height: .86; color: var(--c); font-variant-numeric: tabular-nums; text-shadow: 0 0 60px color-mix(in srgb, var(--c) 35%, transparent); }
 .band .l { max-width: 31em; margin-top: 14px; color: var(--ink); font-size: 15.5px; }
+.band .p { margin-top: 6px; color: var(--dim); font-size: 13.5px; }
+.band .n { margin-top: 10px; color: #ffb547; font-size: 13.5px; max-width: 31em; }
+.band .upd.late { color: #ffb547; }
 .band .foot { display: flex; gap: 26px; align-items: center; margin-top: 26px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
 .band .go { color: var(--ink); font-weight: 600; display: inline-flex; gap: 10px; align-items: center; border-bottom: 2px solid var(--c); padding-bottom: 3px; }
 .band .go svg { width: 14px; height: 14px; transition: transform .35s var(--ease); }
@@ -160,17 +163,17 @@ footer { padding: 26px 0 52px; color: var(--dim); font-size: 12.5px; }
   <a class="band gpu" href="https://gpu.secondorderdata.com/" data-hub="https://gpu.secondorderdata.com/hub.json">
     <div class="txt">
       <div><span class="k rv">01 · Chips</span><h2 class="rv d1">GPU Market<br>Monitor</h2><p class="d rv d2">NVIDIA, AMD and Intel through SEC filings, Steam's hardware survey and retail prices. Is the AI boom squeezing gamers?</p></div>
-      <div class="stat rv d2"><div class="v" data-v></div><div class="l" data-l></div></div>
-      <div class="foot rv d3"><span class="go">Open site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span data-u></span></div>
+      <div class="stat empty rv d2"><div class="v" data-v></div><div class="l" data-l></div><div class="p" hidden></div><div class="n" hidden></div></div>
+      <div class="foot rv d3"><span class="go">Open site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="upd"></span></div>
     </div>
     <div class="pic" aria-hidden="true"><i style="--img:url(img/gpu.jpg); background-position: right center"></i></div>
     <span class="ghost" aria-hidden="true">01</span>
   </a>
   <a class="band jobs flip" href="https://jobs.secondorderdata.com/" data-hub="https://jobs.secondorderdata.com/hub.json">
     <div class="txt">
-      <div><span class="k rv">02 · Work</span><h2 class="rv d1">Labor Market<br>Monitor</h2><p class="d rv d2">US hiring and layoffs by industry since 2001 and by state, plus which jobs AI touches most. Built from federal labor statistics and Indeed job postings.</p></div>
-      <div class="stat rv d2"><div class="v" data-v></div><div class="l" data-l></div></div>
-      <div class="foot rv d3"><span class="go">Open site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span data-u></span></div>
+      <div><span class="k rv">02 · Work</span><h2 class="rv d1">Labor Market<br>Monitor</h2><p class="d rv d2">US hiring and layoffs by industry since 2001 and by state, plus which jobs a 2023 study rated as most exposed to AI. Built from federal labor statistics and Indeed job postings.</p></div>
+      <div class="stat empty rv d2"><div class="v" data-v></div><div class="l" data-l></div><div class="p" hidden></div><div class="n" hidden></div></div>
+      <div class="foot rv d3"><span class="go">Open site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="upd"></span></div>
     </div>
     <div class="pic" aria-hidden="true"><i style="--img:url(img/jobs.jpg)"></i></div>
     <span class="ghost" aria-hidden="true">02</span>
@@ -178,8 +181,8 @@ footer { padding: 26px 0 52px; color: var(--dim); font-size: 12.5px; }
   <a class="band space" href="https://space.secondorderdata.com/" data-hub="https://space.secondorderdata.com/hub.json">
     <div class="txt">
       <div><span class="k rv">03 · Orbit</span><h2 class="rv d1">Space</h2><p class="d rv d2">Working satellites plotted live where their orbits put them, and every orbital launch since 1957.</p></div>
-      <div class="stat rv d2"><div class="v" data-v></div><div class="l" data-l></div></div>
-      <div class="foot rv d3"><span class="go">Open site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span data-u></span></div>
+      <div class="stat empty rv d2"><div class="v" data-v></div><div class="l" data-l></div><div class="p" hidden></div><div class="n" hidden></div></div>
+      <div class="foot rv d3"><span class="go">Open site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="upd"></span></div>
     </div>
     <div class="pic" aria-hidden="true"><i style="--img:url(img/space.jpg)"></i></div>
     <span class="ghost" aria-hidden="true">03</span>
@@ -188,34 +191,29 @@ footer { padding: 26px 0 52px; color: var(--dim); font-size: 12.5px; }
 
 <div class="w">
   <section class="how" id="how">
-    <div class="rv"><div class="n">01</div><h3>Public data only</h3><p>SEC filings, the Bureau of Labor Statistics, the Census Bureau, Valve's hardware survey, Indeed job postings, retail price trackers, public satellite and launch catalogs. Each site links its sources.</p></div>
+    <div class="rv"><div class="n">01</div><h3>Sources you can look up</h3><p>Most inputs are free public data: SEC filings, the Bureau of Labor Statistics, the Census Bureau, Valve's hardware survey, Indeed's Hiring Lab, and public satellite and launch catalogs. A few come with usage limits. Retail graphics card prices come from a paid Keepa subscription, and stock prices from Yahoo Finance (Stooq as a backup); those are used on the GPU site only and aren't offered as downloads. The Atlanta Fed's wage tracker, on the jobs site, is shared for non-commercial use with credit. Each site lists its sources.</p></div>
     <div class="rv d1"><div class="n">02</div><h3>Runs on its own</h3><p>Scheduled jobs fetch new releases, rebuild the analysis and publish. A new quarter or jobs report shows up without anyone touching it.</p></div>
-    <div class="rv d2"><div class="n">03</div><h3>Checks before it publishes</h3><p>Written conclusions are tested against the latest data. If new numbers stop supporting a sentence, the update is held and the last checked version stays up.</p></div>
+    <div class="rv d2"><div class="n">03</div><h3>Checks before it publishes</h3><p>Written conclusions are tested against the latest data. If new numbers stop supporting a sentence, the update is held and the last checked version stays up. Each site below says when it last updated, and its number names the period it covers.</p></div>
   </section>
   <p class="stories">How each one was built and how it stays accurate: <a href="/work/gpu/">GPU Market Monitor</a> · <a href="/work/jobs/">Labor Market Monitor</a></p>
   <section class="me" id="me">
     <div class="big rv">Built by<br><span>Kevin</span></div>
     <div class="rv d1">
-      <p><strong>I build these to settle questions I kept arguing about,</strong> using numbers anyone can check.</p>
+      <p><strong>I build these to settle questions I kept arguing about,</strong> using numbers traced back to their sources.</p>
       <p>Open to new opportunities, and always up for talking data, markets or how these are built.</p>
       <a class="mail" href="mailto:contact@secondorderdata.com">contact@secondorderdata.com</a>
     </div>
   </section>
-  <footer>Second Order Data. Built from public data. Not investment advice. Visits are counted with Cloudflare Web Analytics: no cookies, no tracking of individual visitors.</footer>
+  <footer>Second Order Data. Built mostly from free public data. Not investment advice. Visits are counted with Cloudflare Web Analytics: no cookies, no tracking of individual visitors.</footer>
 </div>
 
-<script>
-// Live numbers: each site builds /hub.json after its own claim checks pass. A missing file leaves
-// that band without a number. Nothing below is typed in by hand.
-const SITES = [['gpu', 'GPU', '#a48bff'], ['jobs', 'JOBS', '#ff7a4d'], ['space', 'SPACE', '#5cd0ff']];
+<script type="module">
+// Live numbers: each site publishes /hub.json from its own build, after its own checks pass.
+// hub.js validates each feed on its own; a missing, late or broken feed leaves that band without a
+// number. Nothing below is typed in by hand.
+import { fetchHub, parseHub, renderCard } from './hub.js';
+const NAMES = { gpu: ['GPU', '#a48bff'], jobs: ['JOBS', '#ff7a4d'], space: ['SPACE', '#5cd0ff'] };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ago = (iso) => {
-  const t = Date.parse(iso); if (!Number.isFinite(t)) return '';
-  const h = (Date.now() - t) / 36e5; if (h < 0) return '';
-  if (h < 1) return 'Updated under an hour ago';
-  if (h < 48) return `Updated ${Math.round(h)} hour${Math.round(h) === 1 ? '' : 's'} ago`;
-  return 'Updated ' + new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-};
 // Count up to the published value, then set the exact published text.
 function countUp(el, text) {
   const m = text.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);
@@ -229,29 +227,33 @@ function countUp(el, text) {
 const io = new IntersectionObserver((es) => es.forEach((e) => {
   if (!e.isIntersecting) return;
   e.target.classList.add('in'); io.unobserve(e.target);
-  const v = e.target.querySelector?.('[data-v]'); if (v && v.dataset.text) countUp(v, v.dataset.text);
+  const v = e.target.querySelector?.('.v'); if (v && v.dataset.text) countUp(v, v.dataset.text);
 }), { threshold: 0.15 });
 document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+// The tape repeats each site's number and sentence; built with DOM nodes, never HTML strings.
 const tape = document.getElementById('tape'), items = {};
 const drawTape = () => {
-  const s = SITES.filter(([k]) => items[k]).map(([k, n, c]) => `<span><b>${n}</b><em style="--c:${c}">${items[k][0]}</em>${items[k][1]}</span>`).join('');
-  tape.innerHTML = s ? s + s + s + s : '';
+  tape.replaceChildren();
+  const keys = Object.keys(NAMES).filter((k) => items[k]);
+  for (let r = 0; r < 4 && keys.length; r++) for (const k of keys) {
+    const s = document.createElement('span'), b = document.createElement('b'), em = document.createElement('em');
+    b.textContent = NAMES[k][0]; em.textContent = items[k].value; em.style.setProperty('--c', NAMES[k][1]);
+    s.append(b, em, items[k].label); tape.append(s);
+  }
 };
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 document.querySelectorAll('[data-hub]').forEach(async (band) => {
   try {
-    const r = await fetch(band.dataset.hub, { cache: 'no-cache' }); if (!r.ok) return;
-    const h = await r.json(), key = band.classList[1];
-    if (h.stat?.value && h.stat?.label) {
-      const v = band.querySelector('[data-v]'), stat = band.querySelector('.stat');
-      v.dataset.text = h.stat.value; v.textContent = h.stat.value;
-      band.querySelector('[data-l]').textContent = h.stat.label;
-      stat.classList.add('on');
-      if (stat.classList.contains('in')) countUp(v, h.stat.value);
-      items[key] = [esc(h.stat.value), esc(h.stat.label)]; drawTape();
+    const url = band.dataset.hub, raw = await fetchHub(url);
+    const h = raw && parseHub(raw, { host: new URL(url).host });
+    if (!h || !h.ok) return;
+    renderCard(band, h);
+    const v = band.querySelector('.v'), stat = band.querySelector('.stat');
+    if (h.value) {
+      v.dataset.text = h.value;
+      if (stat.classList.contains('in')) countUp(v, h.value);
+      items[band.classList[1]] = { value: h.value, label: h.label }; drawTape();
     }
-    if (h.updated) band.querySelector('[data-u]').textContent = ago(h.updated);
-  } catch (e) { /* offline or blocked: the band stays plain */ }
+  } catch { /* this band stays plain */ }
 });
 // Slow parallax on the band images (desktop only).
 if (!reduce && matchMedia('(min-width: 901px)').matches) {
