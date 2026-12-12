@@ -7,7 +7,7 @@
 <meta name="description" content="A self-updating site on whether AI is squeezing PC gamers, built from SEC filings, Steam's hardware survey and retail prices. What it does, and how it keeps itself accurate.">
 <link rel="canonical" href="https://secondorderdata.com/work/gpu/">
 <meta property="og:title" content="How the GPU Market Monitor works">
-<meta property="og:description" content="A site that updates itself from public data and checks its own sentences before it publishes.">
+<meta property="og:description" content="A site that updates itself, mostly from public data and checks its own sentences before it publishes.">
 <meta property="og:url" content="https://secondorderdata.com/work/gpu/">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://secondorderdata.com/og.png">
@@ -27,14 +27,14 @@
   <main>
     <p class="kicker">Project story · GPU Market Monitor</p>
     <h1>Is AI squeezing gamers? A site that keeps checking.</h1>
-    <p class="lede">AI chips and gaming graphics cards come out of the same factories and use the same memory. I wanted to know whether the AI boom is making things worse for PC gamers, using numbers anyone can check instead of forum arguments. So I built a site that answers the question from public data and keeps answering it on its own as new data comes out.</p>
+    <p class="lede">AI chips and gaming graphics cards come from the same few designers and contract chip factories. Their memory differs (HBM in the big AI chips, GDDR in gaming cards), but it comes from the same few makers, drawing on some of the same factory capacity. I wanted to know whether the AI boom is making things worse for PC gamers, using numbers traced back to their sources instead of forum arguments. So I built a site that answers the question from mostly public data and keeps answering it on its own as new data comes out.</p>
     <a class="visit" href="https://gpu.secondorderdata.com/">Open gpu.secondorderdata.com →</a>
 
     <h2>What's on it</h2>
     <ul>
-      <li><strong>Where the bottleneck is.</strong> When an input is scarce, the company that makes it can raise prices, and that shows up in its profit margin. The site follows margins from SEC filings to see where supply is tightest right now.</li>
-      <li><strong>The squeeze.</strong> How AI's demand for memory showed up in memory chip prices, and then in what gamers pay for graphics cards.</li>
-      <li><strong>Guidance, checked.</strong> Revenue guidance from NVIDIA, AMD, Intel, Micron, Amazon and Meta since 2010, set against what they then reported.</li>
+      <li><strong>Who has pricing power.</strong> A company selling something scarce can often charge more, and that can show up in its operating margin. The site puts Micron's and NVIDIA's margins from their SEC filings side by side. That's one clue, not proof of where supply is tightest: other key suppliers, such as SK hynix, Samsung, TSMC and chip packaging, aren't in the comparison.</li>
+      <li><strong>The squeeze.</strong> Memory chip prices and what gamers pay for graphics cards compared with launch prices, side by side. Whether AI's demand for memory is behind the card prices is treated as a question to test, since card age, sellers and tariffs also move prices.</li>
+      <li><strong>Guidance, checked.</strong> Revenue guidance from NVIDIA, AMD, Intel, Micron, Amazon and Meta, back to 2010 wherever a numeric outlook could be sourced, set against what they then reported.</li>
       <li><strong>What gamers actually run.</strong> Market share from Valve's Steam hardware survey, with the survey's own sampling swings marked instead of mistaken for real shifts.</li>
       <li><strong>News, measured.</strong> How much big events moved the chip stocks, and whether the move was unusual.</li>
     </ul>
@@ -45,18 +45,18 @@
       <li><strong>It runs itself.</strong> It runs every three hours. SEC filings are checked several times a day, and government price data, the Steam survey and retail prices daily. Each run rebuilds the numbers and republishes. If the schedule ever stalls, a separate job restarts it, and I get an email if runs stop.</li>
       <li><strong>Data is tested before anything goes out.</strong> The data model has its own tests. If a source that used to deliver suddenly loads nothing, or loses more than a quarter of its rows, the run stops and the site stays on its last good version.</li>
       <li><strong>Sentences are tested too.</strong> Sentences with numbers in them are written from the data on every run, and every fixed sentence that depends on the data has a check. If new numbers stop supporting one, the update is held rather than published.</li>
-      <li><strong>Outside checks.</strong> Before launch, the numbers were checked against the filings by a separate review, and a deliberately hostile review went looking for weak reasoning. On every run, code also compares key numbers with hand-checked figures. The hostile review is scheduled to rerun after each earnings season.</li>
+      <li><strong>Separate checks.</strong> Before launch, the numbers were checked against the filings by a separate review, and a deliberately hostile review went looking for weak reasoning. On every run, code also compares key numbers with hand-checked figures. The hostile review is scheduled to rerun after each earnings season.</li>
     </ul>
 
     <h2>Calls I made along the way</h2>
     <ul>
-      <li><strong>I dropped my own forecast.</strong> I built a revenue forecast, then tested it against history. It barely beat a simple "same as last quarter" guess, and the companies' own guidance was usually more accurate, so it added nothing. The site shows guidance against results instead, plus the test that explains why.</li>
+      <li><strong>I dropped my own forecast.</strong> I built a revenue forecast, then tested it against history. It rarely beat a simple "same as last quarter" guess by a meaningful margin, and the companies' own guidance was usually more accurate, so it added nothing. The site shows guidance against results instead, plus the test that explains why.</li>
       <li><strong>Never average across eras.</strong> A crypto boom, a pandemic shortage and the AI build-out are different markets. Comparisons that span these periods are split by era, so one strange period can't pass for a trend.</li>
       <li><strong>Keep it a question.</strong> I started out expecting a clean "yes, AI is squeezing gamers." The data is more mixed than that, so the site tracks the question and says plainly what the evidence can't show yet.</li>
     </ul>
 
     <h2>Under the hood</h2>
-    <p class="tools">Python pulls the sources. SQL models in dbt on DuckDB shape and test them. GitHub Actions runs the whole thing on a schedule. The site is static and rebuilt on each run. The code is public on <a href="https://github.com/bluevvindz/gpu-market-monitor">GitHub</a>.</p>
+    <p class="tools">Most sources are free public data. Retail prices come from a paid Keepa subscription and stock prices from Yahoo Finance (Stooq as a backup); both are used on the site only and aren't offered as downloads. Python pulls the sources. SQL models in dbt on DuckDB shape and test them. GitHub Actions runs the whole thing on a schedule. The site is static and rebuilt on each run. The code is public on <a href="https://github.com/bluevvindz/gpu-market-monitor">GitHub</a>.</p>
   </main>
 
   <footer>Built by Kevin. Questions or corrections: <a href="mailto:contact@secondorderdata.com">contact@secondorderdata.com</a>. <a href="/">More from Second Order Data</a>.</footer>
