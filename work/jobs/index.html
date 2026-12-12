@@ -27,7 +27,7 @@
   <main>
     <p class="kicker">Project story · Labor Market Monitor</p>
     <h1>Who is hiring, who is cutting, and when did it turn?</h1>
-    <p class="lede">The monthly jobs report gives one national number, and the headlines argue about it. I wanted to see underneath it: which industries and states are hiring or cutting, how today compares with past downturns and booms, and which jobs AI touches most. The site pulls that together from federal data and job postings and keeps it current on its own.</p>
+    <p class="lede">The monthly jobs report gives one national number, and the headlines argue about it. I wanted to see underneath it: which industries and states are hiring or cutting, how today compares with past downturns and booms, and which jobs researchers rate as most exposed to AI. The site pulls that together from federal data and job postings and keeps it current on its own.</p>
     <a class="visit" href="https://jobs.secondorderdata.com/">Open jobs.secondorderdata.com →</a>
 
     <h2>What's on it</h2>
@@ -43,7 +43,7 @@
     <ul>
       <li><strong>It runs itself.</strong> It looks for new releases from the Bureau of Labor Statistics and Indeed's Hiring Lab at least once a day, and publishes them without anyone pressing a button.</li>
       <li><strong>It checks its numbers against the official release.</strong> A set of figures copied by hand from the BLS release tables has to come out of the pipeline unchanged, allowing only for the normal revisions.</li>
-      <li><strong>It refuses bad data.</strong> Values must sit in plausible ranges, and a source that suddenly loads nothing or shrinks by more than a quarter stops the run. A value far outside its usual range stops the run until a person checks it, and anything held back is listed publicly.</li>
+      <li><strong>It refuses bad data.</strong> Values must sit in plausible ranges, and a source that suddenly loads nothing or shrinks by more than a quarter stops the run. A single value that jumps far more than its series usually moves is held back from the charts and downloads while the rest of the site keeps updating. It goes back in when the next release confirms the move, a revised figure passes the check, or a person reviews it. Held values are listed in a public file with the reason, and a held month shows as a gap rather than being filled in.</li>
       <li><strong>Sentences are tested too.</strong> Sentences with numbers in them are rewritten from the data on every run. Fixed sentences have a check, and if the data stops supporting one, nothing publishes. The site keeps its last good version and I get an alert.</li>
     </ul>
 

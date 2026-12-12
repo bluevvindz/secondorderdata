@@ -21,7 +21,7 @@
   --gpu: #5b3fd9; --gpu-wash: #efebff;
   --jobs: #c13b22; --jobs-wash: #fbe9e4;
   --space: #0b6f86; --space-wash: #e2f1f4;
-  --ok: #2f6b3a;
+  --ok: #2f6b3a; --warn: #8a4b00;
   --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --max: 1080px;
 }
@@ -33,7 +33,7 @@
     --gpu: #9d87ff; --gpu-wash: #221c3d;
     --jobs: #ff6f52; --jobs-wash: #3a1d16;
     --space: #5cc6dd; --space-wash: #12303a;
-    --ok: #84c890;
+    --ok: #84c890; --warn: #f0b060;
   }
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -87,6 +87,9 @@ h2 { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: 
 .stat .v { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--c); font-variant-numeric: tabular-nums; }
 .stat .l { font-size: 15px; line-height: 1.4; color: var(--ink); }
 .stat.empty { display: none; }
+.stat .p { font-size: 13px; color: var(--ink-2); }
+.stat .n { font-size: 13px; line-height: 1.4; color: var(--warn); }
+.upd.late { color: var(--warn); font-weight: 600; }
 .meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 13.5px; color: var(--ink-3); }
 .meta .go { color: var(--c); font-weight: 600; white-space: nowrap; }
 
@@ -169,22 +172,22 @@ footer { padding: 24px 0 40px; font-size: 13.5px; color: var(--ink-3); }
       <a class="site gpu" href="https://gpu.secondorderdata.com/" data-hub="https://gpu.secondorderdata.com/hub.json">
         <span class="sub">gpu.secondorderdata.com</span>
         <h3>GPU Market Monitor</h3>
-        <p class="what">Is AI squeezing gamers? Follows NVIDIA, AMD and Intel through SEC filings, Valve's hardware survey and retail prices, and checks each company's guidance against what it reported.</p>
-        <div class="stat empty"><span class="v"></span><span class="l"></span></div>
+        <p class="what">Is AI squeezing gamers? Follows NVIDIA, AMD and Intel through SEC filings, Valve's hardware survey and retail prices, and sets company revenue guidance against what was then reported.</p>
+        <div class="stat empty"><span class="v"></span><span class="l"></span><span class="p" hidden></span><span class="n" hidden></span></div>
         <div class="meta"><span class="upd"></span><span class="go">Open the site →</span></div>
       </a>
       <a class="site jobs" href="https://jobs.secondorderdata.com/" data-hub="https://jobs.secondorderdata.com/hub.json">
         <span class="sub">jobs.secondorderdata.com</span>
         <h3>Labor Market Monitor</h3>
-        <p class="what">Who is hiring, and who is cutting? US hiring and layoffs by industry since 2001 and by state, plus which jobs AI touches most. Built from federal labor statistics and Indeed job postings.</p>
-        <div class="stat empty"><span class="v"></span><span class="l"></span></div>
+        <p class="what">Who is hiring, and who is cutting? US hiring and layoffs by industry since 2001 and by state, plus which jobs researchers rate as most exposed to AI. Built from federal labor statistics and Indeed job postings.</p>
+        <div class="stat empty"><span class="v"></span><span class="l"></span><span class="p" hidden></span><span class="n" hidden></span></div>
         <div class="meta"><span class="upd"></span><span class="go">Open the site →</span></div>
       </a>
       <a class="site space" href="https://space.secondorderdata.com/" data-hub="https://space.secondorderdata.com/hub.json">
         <span class="sub">space.secondorderdata.com</span>
         <h3>Space</h3>
         <p class="what">What is over your head right now? Every satellite with a public orbit, plotted live in your browser, and every orbital launch since 1957: the launch race, rockets that land, and how fast orbit is filling up.</p>
-        <div class="stat empty"><span class="v"></span><span class="l"></span></div>
+        <div class="stat empty"><span class="v"></span><span class="l"></span><span class="p" hidden></span><span class="n" hidden></span></div>
         <div class="meta"><span class="upd"></span><span class="go">Open the site →</span></div>
       </a>
     </div>
@@ -192,49 +195,29 @@ footer { padding: 24px 0 40px; font-size: 13.5px; color: var(--ink-3); }
 
   <h2 id="how" style="margin-top:0">How it runs</h2>
   <section class="how" aria-label="How it runs">
-    <div><div class="n">01</div><h3>Public sources only</h3><p>Every number comes from data anyone can download: SEC filings, the Bureau of Labor Statistics, the Census Bureau, Valve's hardware survey, public satellite and launch catalogs. Each site links its sources.</p></div>
+    <div><div class="n">01</div><h3>Sources you can look up</h3><p>Most inputs are free public data: SEC filings, the Bureau of Labor Statistics, the Census Bureau, Valve's hardware survey, Indeed's Hiring Lab, and public satellite and launch catalogs. Two come with usage limits: retail graphics card prices from a paid Keepa subscription, and stock prices from Yahoo Finance (Stooq as a backup). Those feed charts on the GPU site but aren't offered as downloads. Each site lists its sources.</p></div>
     <div><div class="n">02</div><h3>Runs on its own</h3><p>Scheduled jobs fetch new releases, rebuild the analysis and publish. Nobody has to press a button for a new quarter or a new jobs report to show up.</p></div>
-    <div><div class="n">03</div><h3>Checks before it publishes</h3><p>Written conclusions are tested against the latest data. If new numbers stop supporting a sentence, the update is held and the last checked version stays up.</p></div>
+    <div><div class="n">03</div><h3>Checks before it publishes</h3><p>Written conclusions are tested against the latest data. If new numbers stop supporting a sentence, the update is held and the last checked version stays up. Each card below says when its site was last rebuilt, and the number names the period it covers.</p></div>
   </section>
   <p class="stories">How each one was built and how it stays accurate: <a href="/work/gpu/">GPU Market Monitor</a> · <a href="/work/jobs/">Labor Market Monitor</a></p>
 
   <section id="about" class="about">
     <h2>Who's behind it</h2>
     <div>
-      <p><strong>I'm Kevin.</strong> I build these to settle questions I kept arguing about, using numbers anyone can check.</p>
+      <p><strong>I'm Kevin.</strong> I build these to settle questions I kept arguing about, using numbers traced back to their sources.</p>
       <p>I'm open to new opportunities, and always happy to talk shop about data, markets or how these sites are built.</p>
       <a class="mail" href="mailto:contact@secondorderdata.com">contact@secondorderdata.com</a>
     </div>
   </section>
 
-  <footer>Second Order Data. Built from public data. Not investment advice. Visits are counted with Cloudflare Web Analytics: no cookies, no tracking of individual visitors.</footer>
+  <footer>Second Order Data. Built mostly from free public data. Not investment advice. Visits are counted with Cloudflare Web Analytics: no cookies, no tracking of individual visitors.</footer>
 </div>
 
-<script>
-// A site can publish /hub.json from its own build, after its claim checks pass. If the file is
-// missing or late, the card still works and just shows no live number.
-const ago = (iso) => {
-  const t = Date.parse(iso); if (!Number.isFinite(t)) return '';
-  const h = (Date.now() - t) / 36e5;
-  if (h < 0) return '';
-  if (h < 1) return 'Data refreshed under an hour ago';
-  if (h < 48) return `Data refreshed ${Math.round(h)} hour${Math.round(h) === 1 ? '' : 's'} ago`;
-  return `Data refreshed ${new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
-};
-document.querySelectorAll('[data-hub]').forEach(async (card) => {
-  try {
-    const r = await fetch(card.dataset.hub, { cache: 'no-cache' });
-    if (!r.ok) return;
-    const h = await r.json();
-    if (h.stat && h.stat.value && h.stat.label) {
-      const box = card.querySelector('.stat');
-      box.querySelector('.v').textContent = h.stat.value;
-      box.querySelector('.l').textContent = h.stat.label;
-      box.classList.remove('empty');
-    }
-    if (h.updated) card.querySelector('.upd').textContent = ago(h.updated);
-  } catch (e) { /* offline or blocked: the card stays plain */ }
-});
+<script type="module">
+// Live numbers: each site publishes /hub.json from its own build, after its own checks pass.
+// hub.js validates each feed on its own; a missing, late or broken feed leaves that card without a number.
+import { loadAll } from './hub.js';
+loadAll();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "07c10346a9344b39a2fbe1265a9425e2"}'></script>
 </body>
