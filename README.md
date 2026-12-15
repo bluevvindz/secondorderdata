@@ -15,3 +15,11 @@ wrong-site, bad-date, broken and timed-out feeds).
 
 Before changing visible text, run the copy lint from gpu-market-monitor:
 `node site/scripts/copy-lint.mjs /path/to/this/repo`.
+
+## Checking a post before it goes out
+
+Every number in a LinkedIn, Reddit, X, Bluesky or DM draft must be on one of our live pages, saying the
+same thing. Run the `check-post` workflow (Actions tab, paste the draft), or locally where the sites are
+reachable: `node tools/check-post.mjs draft.txt` (needs Playwright). Each number gets a line: MATCH,
+ROUNDED (use the page's figure or confirm), WEAK (the figure is on a page but about something else),
+MISSING, or BY HAND (numbers written as words). WEAK or MISSING fails. Tests: `node --test tools/check-post.test.mjs`.
