@@ -1,0 +1,28 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { numbers, find, wordNumbers } from './check-post.mjs';
+
+test('pulls figures, skips years, year ranges and links', () => {
+  const ns = numbers('In Nov 2026, 26 of 51 states were above their 2017-19 average; NVIDIA held 87.5% (+0.9 pp) and $4.2 billion. See https://jobs.secondorderdata.com/places/12');
+  assert.deepEqual(ns.map((n) => n.value), ['26', '51', '87.5', '0.9', '4.2']);
+  assert.deepEqual(ns.map((n) => n.unit), ['', '', '%', 'pt', '$B']);
+});
+const pages = [
+  { url: 'gpu/', text: 'NVIDIA share of graphics cards on Steam 87.5 % ▲ +0.9 pp in a year. Data-center share of NVIDIA revenue has stayed between 88% and 93%. Edge Computing $8.2B ▲ +42% vs a year ago' },
+  { url: 'jobs/', text: 'Unemployment was above its 2017-19 average in 26 of 50 states and DC in October 2026' },
+];
+test('match needs the same unit and the same context', () => {
+  const [a, b, c, d] = numbers('Unemployment was above the 2017-19 average in 26 states. NVIDIA held 88% of graphics cards on Steam. Made up: 42 states. Also 93% of revenue from data centers');
+  assert.equal(find(a, pages).kind, 'MATCH');
+  const r = find(b, pages);
+  assert.equal(r.kind, 'ROUNDED'); assert.equal(r.hit.v, '87.5');
+  assert.equal(find(c, pages).kind, 'MISSING');   // "+42%" is a percentage, not a count
+  assert.equal(find(d, pages).kind, 'MATCH');
+});
+test('a figure about something else is weak', () => {
+  const [n] = numbers('Our robots fixed 93% of bugs.');
+  assert.equal(find(n, pages).kind, 'WEAK');
+});
+test('written-out numbers go to a person', () => {
+  assert.equal(wordNumbers('about three of every four launches').length, 1);
+});

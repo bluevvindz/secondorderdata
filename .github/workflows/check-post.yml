@@ -1,0 +1,41 @@
+name: check-post
+
+# Before anything goes out (LinkedIn, Reddit, X, Bluesky, a DM): every number in the draft must be on
+# one of our live pages, saying the same thing. Run it from the Actions tab ("Run workflow", paste the
+# draft) or: gh api -X POST repos/<owner>/secondorderdata/actions/workflows/check-post.yml/dispatches \
+#   -f ref=main -f "inputs[text]=<draft>"
+# The result is in the run's summary: one line per number (MATCH, ROUNDED, WEAK, MISSING, BY HAND),
+# with the page and its words. The run fails when a number is on no page or only about something else.
+# All the rules are in tools/check-post.mjs.
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "The draft post, exactly as it will go out"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: tools}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Check every number against the live sites
+        env:
+          POST_TEXT: ${{ inputs.text }}
+        run: |
+          npm --prefix "$RUNNER_TEMP/pw" install --no-save --no-audit --no-fund playwright@1.49.1 >/dev/null
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium >/dev/null
+          set +e
+          PW_DIR="$RUNNER_TEMP/pw" node tools/check-post.mjs > "$RUNNER_TEMP/out.txt" 2>&1
+          code=$?
+          cat "$RUNNER_TEMP/out.txt"
+          { echo '### Numbers in the draft'; echo; echo '```'; cat "$RUNNER_TEMP/out.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $code
