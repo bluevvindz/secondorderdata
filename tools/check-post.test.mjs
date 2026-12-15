@@ -26,3 +26,11 @@ test('a figure about something else is weak', () => {
 test('written-out numbers go to a person', () => {
   assert.equal(wordNumbers('about three of every four launches').length, 1);
 });
+test('page titles and the draft\'s own links give context', () => {
+  const pages = [{ url: 'https://jobs.secondorderdata.com/places/co/', title: 'Colorado jobs', text: 'Greeley, CO 5.3% 2.5% +2.8 pts Counties 64 counties, Oct 2026' }];
+  const [n] = numbers('All 64 counties in Colorado are above their own average.');
+  assert.equal(find(n, pages).kind, 'MATCH');
+  const [m] = numbers('There are 64 of them.');
+  assert.equal(find(m, pages).kind, 'WEAK');
+  assert.equal(find(m, pages, ['https://jobs.secondorderdata.com/places/co/']).kind, 'WEAK');   // "them" shares nothing
+});
