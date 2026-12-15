@@ -11,6 +11,8 @@
 //   ROUNDED   only a more precise figure appears in that context (draft 88%, page 87.5%): use the
 //             page's figure or confirm the rounding is honest
 //   WEAK      the figure is on a page, but about something else ("42 states" vs "+42%"): check it
+// Context = words shared by the draft's clause and the page's words around the figure or its title.
+// On a page the draft links to, one shared word is enough.
 //   MISSING   on no page: take it out or put it on the site first
 //   BY HAND   numbers written as words ("three of every four"): no machine check, verify by hand
 // Exit 1 when any number is WEAK or MISSING. Years (1900-2099), and numbers inside links, are skipped.
@@ -67,28 +69,35 @@ function clause(text, at, len) {
   const a = sen.lastIndexOf(', ', i) + 1, b = sen.indexOf(', ', i + len);
   return sen.slice(a, b < 0 ? sen.length : b);
 }
-const STOP = new Set('that this with from were have been than their they them over under above below more less into each about only also what when which while where your ours year years month months week weeks share data site page'.split(' '));
+const STOP = new Set('average pandemic percent point rate that this with from were have been than their they them over under above below more less into each about only also what when which while where your ours year years month months week weeks share data site page'.split(' '));
 const words = (s) => new Set((s.toLowerCase().match(/[a-z]{4,}/g) || []).map((w) => w.replace(/(?<=[a-z]{3})s$/, '')).filter((w) => !STOP.has(w)));
 const IN_CONTEXT = 2;   // words the draft's clause must share with the page's snippet (fewer if the clause has fewer)
 // Where a page shows this figure: the snippet that shares the most words with the draft's sentence.
-export function find(n, pages) {
+// A page the draft links to is the page it points readers at: one shared word is enough there.
+export function find(n, pages, links = []) {
   const exact = [], rounded = [];
   const dp = (n.value.split('.')[1] || '').length;
-  const want = words(n.clause || n.context), need = Math.max(1, Math.min(IN_CONTEXT, want.size));
+  const want = words(n.clause || n.context), need0 = Math.max(1, Math.min(IN_CONTEXT, want.size));
+  const norm = (u) => u.replace(/^https?:\/\//, '').replace(/[?#].*$/, '').replace(/\/?$/, '/');
+  const linked = new Set(links.map(norm));
   for (const p of pages) {
+    const need = linked.has(norm(p.url)) ? 1 : need0;
+    const titleWords = words(p.title || '');
     for (const m of p.text.matchAll(NUM)) {
       if (unitOf(m) !== n.unit) continue;
       const v = m[3].replace(/,/g, '') + (m[4] || '');
       const snip = p.text.slice(Math.max(0, m.index - 60), m.index + m[0].length + 60).replace(/\s+/g, ' ').trim();
-      const score = [...words(snip)].filter((w) => want.has(w)).length;
-      if (v === n.value) exact.push({ url: p.url, snip, score });
-      else if (m[4] && (m[4].length - 1) > dp && Number(Number(v).toFixed(dp)) === Number(n.value)) rounded.push({ url: p.url, snip, score, v });
+      // the page's title counts as context: "Colorado" is in the title, not beside each table cell
+      const score = [...new Set([...words(snip), ...titleWords])].filter((w) => want.has(w)).length;
+      const ok = score >= need;
+      if (v === n.value) exact.push({ url: p.url, snip, score, ok });
+      else if (m[4] && (m[4].length - 1) > dp && Number(Number(v).toFixed(dp)) === Number(n.value)) rounded.push({ url: p.url, snip, score, ok, v });
     }
   }
-  const best = (xs) => xs.sort((a, b) => b.score - a.score)[0];
+  const best = (xs) => xs.sort((a, b) => (b.ok - a.ok) || (b.score - a.score))[0];
   const e = best(exact), r = best(rounded);
-  if (e && e.score >= need) return { kind: 'MATCH', hit: e, count: exact.length };
-  if (r && r.score >= need) return { kind: 'ROUNDED', hit: r, count: rounded.length };
+  if (e?.ok) return { kind: 'MATCH', hit: e, count: exact.length };
+  if (r?.ok) return { kind: 'ROUNDED', hit: r, count: rounded.length };
   if (e) return { kind: 'WEAK', hit: e, count: exact.length };
   return { kind: 'MISSING' };
 }
@@ -106,7 +115,7 @@ async function pagesOf(browser, site) {
       const res = await page.goto(`${site}${path}`, { waitUntil: 'networkidle', timeout: 45_000 });
       if (!res || !res.ok()) return;
       await page.waitForTimeout(1000);
-      out.push({ url: `${site}${path}`, text: (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ') });
+      out.push({ url: `${site}${path}`, title: await page.title(), text: (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ') });
     } catch (e) { console.error(`  could not read ${site}${path}: ${e.message.split('\n')[0]}`); }
   };
   if (!paths.length) {
@@ -136,11 +145,12 @@ async function main() {
   await browser.close();
   if (!pages.length) { console.error('could not read any site: nothing was checked'); return 2; }
 
+  const links = text.match(/https?:\/\/[^\s)\]]+/g) || [];
   const lines = [];
   const tally = { MATCH: 0, ROUNDED: 0, WEAK: 0, MISSING: 0 };
   const note = { MATCH: '', ROUNDED: 'page shows a more precise figure: use it, or confirm the rounding', WEAK: 'this figure is on a page, but about something else: check it', MISSING: 'on no page' };
   for (const n of numbers(text)) {
-    const f = find(n, pages);
+    const f = find(n, pages, links);
     tally[f.kind]++;
     const where = f.hit ? `${f.hit.url}${f.count > 1 ? ` (+${f.count - 1} more)` : ''}` : '';
     lines.push(`${f.kind.padEnd(8)} ${n.raw.padEnd(10)} ${[where, note[f.kind]].filter(Boolean).join('  ')}\n         draft: ${n.context}` + (f.hit ? `\n         page:  …${f.hit.snip}…` : ''));
