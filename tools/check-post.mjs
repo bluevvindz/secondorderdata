@@ -77,18 +77,20 @@ const IN_CONTEXT = 2;   // words the draft's clause must share with the page's s
 export function find(n, pages, links = []) {
   const exact = [], rounded = [];
   const dp = (n.value.split('.')[1] || '').length;
-  const want = words(n.clause || n.context), need0 = Math.max(1, Math.min(IN_CONTEXT, want.size));
+  const want = words(n.clause || n.context), wantAll = words(n.context), need0 = Math.max(1, Math.min(IN_CONTEXT, want.size));
   const norm = (u) => u.replace(/^https?:\/\//, '').replace(/[?#].*$/, '').replace(/\/?$/, '/');
   const linked = new Set(links.map(norm));
   for (const p of pages) {
-    const need = linked.has(norm(p.url)) ? 1 : need0;
+    // on a page the draft links to, the draft's whole sentence counts and one shared word is enough
+    const onLink = linked.has(norm(p.url));
+    const need = onLink ? 1 : need0, ctx = onLink ? wantAll : want;
     const titleWords = words(p.title || '');
     for (const m of p.text.matchAll(NUM)) {
       if (unitOf(m) !== n.unit) continue;
       const v = m[3].replace(/,/g, '') + (m[4] || '');
       const snip = p.text.slice(Math.max(0, m.index - 60), m.index + m[0].length + 60).replace(/\s+/g, ' ').trim();
       // the page's title counts as context: "Colorado" is in the title, not beside each table cell
-      const score = [...new Set([...words(snip), ...titleWords])].filter((w) => want.has(w)).length;
+      const score = [...new Set([...words(snip), ...titleWords])].filter((w) => ctx.has(w)).length;
       const ok = score >= need;
       if (v === n.value) exact.push({ url: p.url, snip, score, ok });
       else if (m[4] && (m[4].length - 1) > dp && Number(Number(v).toFixed(dp)) === Number(n.value)) rounded.push({ url: p.url, snip, score, ok, v });
@@ -145,7 +147,7 @@ async function main() {
   await browser.close();
   if (!pages.length) { console.error('could not read any site: nothing was checked'); return 2; }
 
-  const links = text.match(/https?:\/\/[^\s)\]]+/g) || [];
+  const links = (text.match(/https?:\/\/[^\s)\]]+/g) || []).map((u) => u.replace(/[.,;:!?]+$/, ''));
   const lines = [];
   const tally = { MATCH: 0, ROUNDED: 0, WEAK: 0, MISSING: 0 };
   const note = { MATCH: '', ROUNDED: 'page shows a more precise figure: use it, or confirm the rounding', WEAK: 'this figure is on a page, but about something else: check it', MISSING: 'on no page' };

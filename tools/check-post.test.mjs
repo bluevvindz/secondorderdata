@@ -34,3 +34,11 @@ test('page titles and the draft\'s own links give context', () => {
   assert.equal(find(m, pages).kind, 'WEAK');
   assert.equal(find(m, pages, ['https://jobs.secondorderdata.com/places/co/']).kind, 'WEAK');   // "them" shares nothing
 });
+test('a linked page uses the whole sentence; a trailing period is not part of the link', async () => {
+  const pages = [{ url: 'https://jobs.secondorderdata.com/places/co/', title: 'Colorado', text: 'Unemployment, Oct 2026 4.4% +1.6 pts vs its 2017-19 average' }];
+  const text = 'So Colorado ranks first, but at 4.4% it is tied. See https://jobs.secondorderdata.com/places/co/.';
+  const [n] = numbers(text);
+  assert.equal(find(n, pages).kind, 'WEAK');
+  const links = (text.match(/https?:\/\/[^\s)\]]+/g) || []).map((u) => u.replace(/[.,;:!?]+$/, ''));
+  assert.equal(find(n, pages, links).kind, 'MATCH');
+});
