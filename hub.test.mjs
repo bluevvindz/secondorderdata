@@ -53,7 +53,7 @@ test('a site that stopped rebuilding is marked out of date, with its own cadence
   assert.equal(h.value, '17,687', 'the number stays: its label names its own date');
   // boundary: exactly 2x cadence is not yet late
   assert.equal(parseHub({ ...spaceV1, updated: iso(NOW - 48 * H) }, { now: NOW }).outdated, false);
-  // GPU runs every 3 hours: 7 hours without a rebuild is late
+  // a feed that rebuilds every 3 hours: 7 hours without a rebuild is late
   assert.equal(parseHub({ ...gpuV1, version: 2, expect_every_hours: 3, updated: iso(NOW - 7 * H) }, { now: NOW }).outdated, true);
   assert.equal(parseHub({ ...gpuV1, version: 2, expect_every_hours: 3, updated: iso(NOW - 5 * H) }, { now: NOW }).outdated, false);
   // nonsense cadence falls back to the default
