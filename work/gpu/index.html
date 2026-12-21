@@ -42,7 +42,7 @@
     <h2>How it stays accurate when nobody is watching</h2>
     <p>The hard part wasn't the charts. It was making a site I could walk away from without it quietly drifting into saying something false.</p>
     <ul>
-      <li><strong>It runs itself.</strong> It runs every three hours. SEC filings are checked several times a day, and government price data, the Steam survey and retail prices daily. Each run rebuilds the numbers and republishes. If the schedule ever stalls, a separate job restarts it, and I get an email if runs stop.</li>
+      <li><strong>It runs itself.</strong> It runs once a day, in the evening after the US stock market closes, and each run checks SEC filings, government price data, the Steam survey and retail prices. Each run rebuilds the numbers and republishes. If the schedule ever stalls, a separate job restarts it, and I get an email if runs stop.</li>
       <li><strong>Data is tested before anything goes out.</strong> The data model has its own tests. If a source that used to deliver suddenly loads nothing, or loses more than a quarter of its rows, the run stops and the site stays on its last good version.</li>
       <li><strong>Sentences are tested too.</strong> Sentences with numbers in them are written from the data on every run, and every fixed sentence that depends on the data has a check. If new numbers stop supporting one, the update is held rather than published.</li>
       <li><strong>Separate checks.</strong> Before launch, the numbers were checked against the filings by a separate review, and a deliberately hostile review went looking for weak reasoning. On every run, code also compares key numbers with hand-checked figures. The hostile review is scheduled to rerun after each earnings season.</li>
